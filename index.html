@@ -88,6 +88,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
         }
 
         .btn:active { transform: scale(0.97); }
@@ -298,6 +299,11 @@
             max-width: 340px;
             margin: 15px auto;
             display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .admin-pass-row {
+            display: flex;
             gap: 10px;
         }
 
@@ -358,8 +364,8 @@
 
             .slots-grid { grid-template-columns: repeat(3, 1fr); }
 
-            .admin-login-box { flex-direction: column; }
-            .admin-login-box .btn { width: 100%; }
+            .admin-pass-row { flex-direction: column; }
+            .admin-pass-row .btn { width: 100%; }
         }
     </style>
 </head>
@@ -454,13 +460,22 @@
     <div class="admin-footer">
         <p style="margin:0; color:#666; font-size: 14px;">כניסת מנהל מערכת</p>
         <div class="admin-login-box" id="loginBox">
-            <input type="password" id="adminPass" placeholder="הכניסי קוד" aria-label="קוד מנהל מערכת">
-            <button class="btn" onclick="loginAdmin()">כניסה</button>
+            <button class="btn btn-outline" style="width: 100%;" onclick="loginWithPhonePasskey()">📱 כניסה עם הטלפון (Face ID / קוד מכשיר)</button>
+            <div class="admin-pass-row">
+                <input type="password" id="adminPass" placeholder="או הכניסי קוד גיבוי" aria-label="קוד מנהל מערכת">
+                <button class="btn" onclick="loginAdmin()">כניסה</button>
+            </div>
         </div>
 
         <div id="adminPanel" style="display:none; text-align: right;" class="container">
             <div class="card">
                 <h2>פנאל ניהול SAGA ⚙️</h2>
+
+                <div style="background: var(--secondary); border: 1px solid #ece6da; border-radius: 10px; padding: 14px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 6px;">אבטחת כניסה עם הטלפון 🔒</h3>
+                    <p id="passkeyStatusText" style="margin: 0 0 12px 0; font-size: 14px; color: #555;">בודק סטטוס מכשיר מורשה...</p>
+                    <button class="btn" style="width: 100%;" onclick="registerPhonePasskey()">📱 הגדר טלפון זה כמכשיר היחיד לכניסה</button>
+                </div>
 
                 <h3>עריכת מדור "קצת עליי"</h3>
                 <div class="form-group">
@@ -576,6 +591,7 @@
         let sagaBookings = [];
         let sagaAbout = "";
         let sagaBlockedDates = [];
+        let authorizedPasskeyId = null;
 
         let currentCalendarDate = new Date();
         let adminCalendarDate = new Date();
@@ -584,6 +600,132 @@
         let activeServiceForPage = null;
         let isAdminLoggedIn = false;
         let shownFirebaseAlert = false;
+
+        function bufferToBase64url(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = "";
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+
+        function base64urlToBuffer(base64url) {
+            const base64 = base64url.replace(/-/g, "+").replace(/_/g, "/");
+            const padLen = (4 - (base64.length % 4)) % 4;
+            const padded = base64 + "=".repeat(padLen);
+            const binary = atob(padded);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function updatePasskeyStatusUI() {
+            const el = document.getElementById('passkeyStatusText');
+            if (!el) return;
+            if (authorizedPasskeyId) {
+                el.innerText = "סטטוס: קיים טלפון מורשה רשום במערכת. רק מכשיר זה יוכל להיכנס עם כפתור הטלפון.";
+            } else {
+                el.innerText = "סטטוס: טרם הוגדר טלפון מורשה. לחצי על הכפתור למטה מהטלפון הרצוי כדי לרשום אותו.";
+            }
+        }
+
+        async function registerPhonePasskey() {
+            if (!window.PublicKeyCredential || !navigator.credentials) {
+                alert("הדפדפן או המכשיר הזה אינם תומכים בכניסה ביומטרית / קוד מכשיר (Passkeys).");
+                return;
+            }
+
+            try {
+                const challenge = new Uint8Array(32);
+                crypto.getRandomValues(challenge);
+
+                const userId = new Uint8Array(16);
+                crypto.getRandomValues(userId);
+
+                const credential = await navigator.credentials.create({
+                    publicKey: {
+                        challenge,
+                        rp: {
+                            name: "SAGA Clinic",
+                            id: window.location.hostname
+                        },
+                        user: {
+                            id: userId,
+                            name: "admin@saga-clinic",
+                            displayName: "SAGA Admin"
+                        },
+                        pubKeyCredParams: [
+                            { type: "public-key", alg: -7 },
+                            { type: "public-key", alg: -257 }
+                        ],
+                        authenticatorSelection: {
+                            authenticatorAttachment: "platform",
+                            userVerification: "required",
+                            residentKey: "preferred"
+                        },
+                        timeout: 60000
+                    }
+                });
+
+                const credId = bufferToBase64url(credential.rawId);
+                await setDoc(clinicSettingsRef, {
+                    authorizedPasskeyId: credId
+                }, { merge: true });
+
+                authorizedPasskeyId = credId;
+                updatePasskeyStatusUI();
+                alert("הטלפון הוגדר בהצלחה! מעכשיו רק הטלפון הזה יוכל להיכנס דרך 'כניסה עם הטלפון'.");
+            } catch (err) {
+                console.error("Passkey registration error:", err);
+                alert("רישום הטלפון בוטל או נכשל: " + err.message);
+            }
+        }
+
+        async function loginWithPhonePasskey() {
+            if (!window.PublicKeyCredential || !navigator.credentials) {
+                alert("המכשיר או הדפדפן הזה אינם תומכים בכניסה עם קוד הטלפון.");
+                return;
+            }
+
+            if (!authorizedPasskeyId) {
+                alert("עדיין לא נרשם טלפון מורשה במערכת. היכנסי קודם עם קוד הגיבוי ולחצי על 'הגדר טלפון זה כמכשיר היחיד לכניסה'.");
+                return;
+            }
+
+            try {
+                const challenge = new Uint8Array(32);
+                crypto.getRandomValues(challenge);
+
+                const assertion = await navigator.credentials.get({
+                    publicKey: {
+                        challenge,
+                        rpId: window.location.hostname,
+                        allowCredentials: [
+                            {
+                                id: base64urlToBuffer(authorizedPasskeyId),
+                                type: "public-key",
+                                transports: ["internal"]
+                            }
+                        ],
+                        userVerification: "required",
+                        timeout: 60000
+                    }
+                });
+
+                const returnedId = bufferToBase64url(assertion.rawId);
+                if (returnedId === authorizedPasskeyId) {
+                    openAdminPanel();
+                } else {
+                    alert("המכשיר הזה אינו תואם לטלפון המורשה במערכת.");
+                }
+            } catch (err) {
+                console.error("Passkey login error:", err);
+                alert("האימות נכשל — ודאי שאת משתמשת בטלפון הספציפי שנרשם במערכת.");
+            }
+        }
 
         function handleFirestoreError(err) {
             console.error("Firestore error:", err);
@@ -616,12 +758,14 @@
                     sagaSchedule = data.schedule ? { ...defaultSchedule, ...data.schedule } : { ...defaultSchedule };
                     sagaAbout = data.about || "";
                     sagaBlockedDates = Array.isArray(data.blockedDates) ? data.blockedDates : [];
+                    authorizedPasskeyId = data.authorizedPasskeyId || null;
                 } else {
                     try {
                         await setDoc(clinicSettingsRef, {
                             schedule: defaultSchedule,
                             about: "",
-                            blockedDates: []
+                            blockedDates: [],
+                            authorizedPasskeyId: null
                         }, { merge: true });
                     } catch (e) {
                         handleFirestoreError(e);
@@ -630,6 +774,7 @@
 
                 initClientView();
                 if (isAdminLoggedIn) {
+                    updatePasskeyStatusUI();
                     document.getElementById('adminAboutText').value = sagaAbout;
                     renderScheduleConfigInputs();
                     renderAdminBlockedCalendar();
@@ -952,13 +1097,17 @@
             }
         }
 
+        function openAdminPanel() {
+            isAdminLoggedIn = true;
+            document.getElementById('adminPanel').style.display = 'block';
+            document.getElementById('loginBox').style.display = 'none';
+            initAdminPanel();
+        }
+
         function loginAdmin() {
             const pass = document.getElementById('adminPass').value;
             if (pass === '1234') {
-                isAdminLoggedIn = true;
-                document.getElementById('adminPanel').style.display = 'block';
-                document.getElementById('loginBox').style.display = 'none';
-                initAdminPanel();
+                openAdminPanel();
             } else {
                 alert('קוד שגוי!');
             }
@@ -980,6 +1129,7 @@
         }
 
         function initAdminPanel() {
+            updatePasskeyStatusUI();
             document.getElementById('adminAboutText').value = sagaAbout;
             renderScheduleConfigInputs();
             renderAdminBlockedCalendar();
@@ -1129,6 +1279,8 @@
             closeServicePage,
             bookFromServicePage,
             loginAdmin,
+            loginWithPhonePasskey,
+            registerPhonePasskey,
             saveAbout,
             saveScheduleConfig,
             changeAdminMonth,
