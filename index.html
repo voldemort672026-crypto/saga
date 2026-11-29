@@ -4,6 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SAGA - קליניקת בוטיק לקוסמטיקה</title>
+    <meta name="apple-mobile-web-app-title" content="SAGA">
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
+    <script>
+        (function() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 180;
+            canvas.height = 180;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#fbf8f3';
+            ctx.fillRect(0, 0, 180, 180);
+
+            ctx.strokeStyle = '#c5a059';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(14, 14, 152, 152);
+
+            ctx.fillStyle = '#c5a059';
+            ctx.font = 'bold 38px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('SAGA', 90, 84);
+
+            ctx.fillStyle = '#a37f3e';
+            ctx.font = '12px sans-serif';
+            ctx.fillText('BOUTIQUE CLINIC', 90, 118);
+
+            document.getElementById('appleTouchIcon').href = canvas.toDataURL('image/png');
+        })();
+    </script>
     <style>
         :root {
             --primary: #c5a059;
