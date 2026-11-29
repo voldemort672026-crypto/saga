@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -365,7 +365,6 @@
 </head>
 <body>
 
-    <!-- כפתור וואטסאפ צף -->
     <a href="https://wa.me/972544918462?text=הי,%20אשמח%20לפרטים%20על%20הטיפולים%20של%20SAGA" class="whatsapp-float" target="_blank">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
             <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.6 66.4 14 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
@@ -380,20 +379,17 @@
 
     <div class="container" id="mainAppView">
 
-        <!-- אזור קצת עליי -->
         <div class="card" id="aboutCard" style="display: none;">
             <h2>קצת עליי</h2>
             <p id="aboutDisplayText" style="white-space: pre-wrap; margin-bottom: 0;"></p>
         </div>
 
-        <!-- רשימת טיפולים לקוח -->
         <div class="card">
             <h2>הטיפולים שלנו</h2>
             <div id="clientServicesGrid" class="services-grid"></div>
             <p id="noServicesMsg" style="display:none; text-align:center; color:#777;">טרם נוספו טיפולים למערכת.</p>
         </div>
 
-        <!-- אזור קביעת תור -->
         <div class="card" id="bookingSection">
             <h2>קביעת תור אונליין</h2>
 
@@ -405,7 +401,7 @@
             </div>
 
             <div id="dateSection" style="display:none;" class="form-group">
-                <label>2. בחרי תאריך:</label>
+                <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">2. בחרי תאריך:</span>
                 <div class="calendar-header">
                     <button class="btn" onclick="changeMonth(-1)">&#10095; קודם</button>
                     <h3 id="calendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
@@ -415,27 +411,26 @@
             </div>
 
             <div id="timeSection" style="display:none;" class="form-group">
-                <label>3. בחרי שעה פנויה:</label>
+                <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">3. בחרי שעה פנויה:</span>
                 <div class="slots-grid" id="slotsGrid"></div>
             </div>
 
             <div id="detailsSection" style="display:none; margin-top:20px;">
                 <hr style="margin-bottom:15px; border:0; border-top:1px solid #e0e0e0;">
                 <h3>4. פרטים אישיים לסיום ההזמנה</h3>
-                <div class="form-group"><label>שם מלא:</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
-                <div class="form-group"><label>מספר טלפון:</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
+                <div class="form-group"><label for="clientName">שם מלא:</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
+                <div class="form-group"><label for="clientPhone">מספר טלפון:</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
 
                 <button class="btn" style="width:100%; font-size:1.1em; margin-top: 10px;" onclick="submitBooking()">אשרי וקבעי תור</button>
             </div>
         </div>
 
-        <!-- אזור ביטול תור עבור לקוחות -->
         <div class="card">
             <h2>ביטול תור קיים ❌</h2>
             <p style="margin-top:0; font-size: 15px;">רוצה לבטל תור שנקבע? הזיני את השם ומספר הטלפון איתם נרשמת:</p>
             <div class="cancel-search-grid">
-                <input type="text" id="cancelSearchName" placeholder="שם מלא">
-                <input type="tel" id="cancelSearchPhone" placeholder="מספר טלפון">
+                <input type="text" id="cancelSearchName" placeholder="שם מלא" aria-label="שם מלא לאיתור תור">
+                <input type="tel" id="cancelSearchPhone" placeholder="מספר טלפון" aria-label="מספר טלפון לאיתור תור">
                 <button class="btn btn-outline" onclick="searchClientBookings()">איתור תור</button>
             </div>
             <div id="cancelResultsContainer" style="margin-top: 15px;"></div>
@@ -443,7 +438,6 @@
 
     </div>
 
-    <!-- עמוד דינמי: פרטי טיפול -->
     <div class="container" id="servicePageView">
         <div class="card">
             <button class="btn btn-outline" onclick="closeServicePage()" style="margin-bottom: 20px;">&#10095; חזרה לטיפולים</button>
@@ -457,36 +451,32 @@
         </div>
     </div>
 
-    <!-- כניסת אדמין -->
     <div class="admin-footer">
         <p style="margin:0; color:#666; font-size: 14px;">כניסת מנהל מערכת</p>
         <div class="admin-login-box" id="loginBox">
-            <input type="password" id="adminPass" placeholder="הכניסי קוד">
+            <input type="password" id="adminPass" placeholder="הכניסי קוד" aria-label="קוד מנהל מערכת">
             <button class="btn" onclick="loginAdmin()">כניסה</button>
         </div>
 
-        <!-- פאנל ניהול -->
         <div id="adminPanel" style="display:none; text-align: right;" class="container">
             <div class="card">
                 <h2>פנאל ניהול SAGA ⚙️</h2>
 
-                <!-- ניהול קצת עליי -->
                 <h3>עריכת מדור "קצת עליי"</h3>
                 <div class="form-group">
+                    <label for="adminAboutText">תיאור הקליניקה והניסיון:</label>
                     <textarea id="adminAboutText" rows="4" placeholder="כתוב כאן על עצמך, הניסיון שלך והאווירה בקליניקה..."></textarea>
                 </div>
                 <button class="btn" style="width: 100%;" onclick="saveAbout()">שמירת קצת עליי</button>
 
                 <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
-                <!-- ניהול ימי פעילות ושעות -->
                 <h3>הגדרת ימים ושעות פעילות בשבוע</h3>
                 <div id="scheduleConfigContainer"></div>
                 <button class="btn" style="width: 100%; margin-top: 10px;" onclick="saveScheduleConfig()">שמירת שעות פעילות</button>
 
                 <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
-                <!-- טבלת ימים וחודשים לחסימה -->
                 <h3>חסימת ימים בלוח השנה 🚫</h3>
                 <p style="margin-top:0; font-size:14px; color:#666;">לחצי על כל יום בלוח כדי לחסום אותו באדום עם ✕ או לשחרר חסימה:</p>
                 <div class="calendar-header">
@@ -498,12 +488,23 @@
 
                 <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
-                <!-- ניהול טיפולים -->
                 <h3>הוספת טיפול חדש</h3>
-                <div class="form-group"><input type="text" id="newServiceName" placeholder="שם הטיפול"></div>
-                <div class="form-group"><input type="number" id="newServicePrice" placeholder="מחיר (₪)"></div>
-                <div class="form-group"><input type="number" id="newServiceDuration" placeholder="משך הטיפול בדקות (לדוגמה: 60)" value="60"></div>
-                <div class="form-group"><textarea id="newServiceDesc" rows="3" placeholder="תיאור מפורט של הטיפול"></textarea></div>
+                <div class="form-group">
+                    <label for="newServiceName">שם הטיפול:</label>
+                    <input type="text" id="newServiceName" placeholder="שם הטיפול">
+                </div>
+                <div class="form-group">
+                    <label for="newServicePrice">מחיר (₪):</label>
+                    <input type="number" id="newServicePrice" placeholder="מחיר (₪)">
+                </div>
+                <div class="form-group">
+                    <label for="newServiceDuration">משך הטיפול בדקות:</label>
+                    <input type="number" id="newServiceDuration" placeholder="משך הטיפול בדקות (לדוגמה: 60)" value="60">
+                </div>
+                <div class="form-group">
+                    <label for="newServiceDesc">תיאור הטיפול:</label>
+                    <textarea id="newServiceDesc" rows="3" placeholder="תיאור מפורט של הטיפול"></textarea>
+                </div>
                 <button class="btn" style="width: 100%;" onclick="addService()">שמור טיפול במערכת</button>
 
                 <h3 style="margin-top: 30px;">הטיפולים שקיימים</h3>
@@ -516,7 +517,6 @@
 
                 <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
-                <!-- תורים שהוזמנו -->
                 <h3>תורים שהוזמנו ביומן</h3>
                 <div class="table-responsive">
                     <table>
@@ -528,7 +528,36 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            collection,
+            addDoc,
+            deleteDoc,
+            onSnapshot,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD72mThRTk5oZuc2nfmbmt6qMibP1M1j9E",
+            authDomain: "saga-clinic.firebaseapp.com",
+            projectId: "saga-clinic",
+            storageBucket: "saga-clinic.firebasestorage.app",
+            messagingSenderId: "763347024455",
+            appId: "1:763347024455:web:70f7ff578f5c3443eecf62"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const clinicSettingsRef = doc(db, "saga_data", "settings");
+        const servicesColRef = collection(db, "saga_services");
+        const bookingsColRef = collection(db, "saga_bookings");
+
         const defaultSchedule = {
             0: { active: true, start: "09:00", end: "17:00" },
             1: { active: true, start: "09:00", end: "17:00" },
@@ -542,23 +571,28 @@
         const dayNamesHeb = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
         const monthNames = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
 
-        let sagaSchedule = JSON.parse(localStorage.getItem('saga_schedule')) || defaultSchedule;
-        let sagaServices = JSON.parse(localStorage.getItem('saga_services')) || [];
-        let sagaBookings = JSON.parse(localStorage.getItem('saga_bookings')) || [];
-        let sagaAbout = localStorage.getItem('saga_about') || "";
-        let sagaBlockedDates = JSON.parse(localStorage.getItem('saga_blocked_dates')) || [];
+        let sagaSchedule = { ...defaultSchedule };
+        let sagaServices = [];
+        let sagaBookings = [];
+        let sagaAbout = "";
+        let sagaBlockedDates = [];
 
         let currentCalendarDate = new Date();
         let adminCalendarDate = new Date();
         let selectedDateStr = null;
         let selectedTimeStr = null;
         let activeServiceForPage = null;
+        let isAdminLoggedIn = false;
+        let shownFirebaseAlert = false;
 
-        document.addEventListener('DOMContentLoaded', () => {
-            initClientView();
-        });
+        function handleFirestoreError(err) {
+            console.error("Firestore error:", err);
+            if (!shownFirebaseAlert) {
+                shownFirebaseAlert = true;
+                alert("שגיאת חיבור ל-Firestore:\n" + err.code + "\n" + err.message);
+            }
+        }
 
-        // בדיקת תקינות מבנה מספר טלפון ישראלי (נייד או קווי, כולל קידומת בינלאומית אופציונלית)
         function isValidPhone(rawPhone) {
             const trimmed = rawPhone.trim();
             if (!/^[0-9+\-\s()]+$/.test(trimmed)) return false;
@@ -568,14 +602,62 @@
                 digits = '0' + digits.slice(3);
             }
 
-            // נייד: 050-059 + 7 ספרות (10 ספרות סה"כ)
             const mobileRegex = /^05[0-9]\d{7}$/;
-            // קווי אזורי: 02, 03, 04, 08, 09 + 7 ספרות (9 ספרות סה"כ)
             const landlineAreaRegex = /^0[23489]\d{7}$/;
-            // קווי 07X: 072-079 + 7 ספרות (10 ספרות סה"כ)
             const landline07Regex = /^07[2-9]\d{7}$/;
 
             return mobileRegex.test(digits) || landlineAreaRegex.test(digits) || landline07Regex.test(digits);
+        }
+
+        function startRealtimeListeners() {
+            onSnapshot(clinicSettingsRef, async (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    sagaSchedule = data.schedule ? { ...defaultSchedule, ...data.schedule } : { ...defaultSchedule };
+                    sagaAbout = data.about || "";
+                    sagaBlockedDates = Array.isArray(data.blockedDates) ? data.blockedDates : [];
+                } else {
+                    try {
+                        await setDoc(clinicSettingsRef, {
+                            schedule: defaultSchedule,
+                            about: "",
+                            blockedDates: []
+                        }, { merge: true });
+                    } catch (e) {
+                        handleFirestoreError(e);
+                    }
+                }
+
+                initClientView();
+                if (isAdminLoggedIn) {
+                    document.getElementById('adminAboutText').value = sagaAbout;
+                    renderScheduleConfigInputs();
+                    renderAdminBlockedCalendar();
+                }
+                if (document.getElementById('dateSection').style.display === 'block') {
+                    renderCalendar();
+                }
+            }, handleFirestoreError);
+
+            onSnapshot(query(servicesColRef, orderBy("createdAt", "asc")), (snapshot) => {
+                sagaServices = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                initClientView();
+                if (isAdminLoggedIn) {
+                    renderAdminTables();
+                }
+            }, handleFirestoreError);
+
+            onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
+                sagaBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (isAdminLoggedIn) {
+                    renderAdminTables();
+                }
+                if (document.getElementById('timeSection').style.display === 'block' && selectedDateStr) {
+                    const [y, m, day] = selectedDateStr.split('-').map(Number);
+                    const dow = new Date(y, m - 1, day).getDay();
+                    renderTimeSlots(dow);
+                }
+            }, handleFirestoreError);
         }
 
         function initClientView() {
@@ -589,6 +671,7 @@
             const grid = document.getElementById('clientServicesGrid');
             const msg = document.getElementById('noServicesMsg');
             const select = document.getElementById('serviceSelect');
+            const prevSelected = select.value;
 
             grid.innerHTML = '';
             select.innerHTML = '<option value="">-- בחרי טיפול --</option>';
@@ -605,15 +688,18 @@
                                 <h3 style="margin:0 0 8px 0;">${s.name}</h3>
                                 <p style="font-weight:bold; color:var(--primary); margin:0 0 12px 0;">₪${s.price}${durationText}</p>
                             </div>
-                            <button class="btn btn-outline" onclick="openServicePage(${s.id})">לפרטים נוספים</button>
+                            <button class="btn btn-outline" onclick="openServicePage('${s.id}')">לפרטים נוספים</button>
                         </div>
                     `;
                     select.innerHTML += `<option value="${s.id}">${s.name} (₪${s.price}${durationText})</option>`;
                 });
             }
+
+            if (prevSelected && sagaServices.some(s => String(s.id) === String(prevSelected))) {
+                select.value = prevSelected;
+            }
         }
 
-        // --- חיפוש וביטול תור על ידי הלקוח/ה ---
         function searchClientBookings() {
             const name = document.getElementById('cancelSearchName').value.trim();
             const phone = document.getElementById('cancelSearchPhone').value.trim();
@@ -648,26 +734,28 @@
                             <span>📅 תאריך: ${b.date} בשעה ${b.time}</span><br>
                             <small style="color:#555;">על שם: ${b.name} (${b.phone})</small>
                         </div>
-                        <button class="btn btn-danger" onclick="cancelClientBooking(${b.id})">בטלי תור זה</button>
+                        <button class="btn btn-danger" onclick="cancelClientBooking('${b.id}')">בטלי תור זה</button>
                     </div>
                 `;
             });
         }
 
-        function cancelClientBooking(id) {
+        async function cancelClientBooking(id) {
             if (confirm('האם את בטוחה שברצונך לבטל את התור?')) {
-                sagaBookings = sagaBookings.filter(b => b.id !== id);
-                localStorage.setItem('saga_bookings', JSON.stringify(sagaBookings));
-                alert('התור בוטל בהצלחה!');
-                searchClientBookings();
-                if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
+                try {
+                    await deleteDoc(doc(db, "saga_bookings", id));
+                    alert('התור בוטל בהצלחה!');
+                    searchClientBookings();
+                    if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
+                } catch (err) {
+                    alert('שגיאה בביטול התור: ' + err.message);
+                }
             }
         }
 
-        // עמוד טיפול
         function openServicePage(id) {
-            const service = sagaServices.find(s => s.id === id);
-            if(!service) return;
+            const service = sagaServices.find(s => String(s.id) === String(id));
+            if (!service) return;
             activeServiceForPage = service.id;
 
             document.getElementById('mainAppView').style.display = 'none';
@@ -711,7 +799,6 @@
             }
         }
 
-        // לוח שנה לקוחות ושעות
         function changeMonth(delta) {
             currentCalendarDate.setMonth(currentCalendarDate.getMonth() + delta);
             renderCalendar();
@@ -732,7 +819,7 @@
             const daysInMonth = new Date(year, month + 1, 0).getDate();
 
             const today = new Date();
-            today.setHours(0,0,0,0);
+            today.setHours(0, 0, 0, 0);
 
             for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div></div>`;
 
@@ -797,7 +884,7 @@
 
                 if (!isTaken && !isPastSlot) {
                     const slot = document.createElement('div');
-                    slot.className = 'time-slot';
+                    slot.className = `time-slot ${selectedTimeStr === timeStr ? 'selected' : ''}`;
                     slot.innerText = timeStr;
                     slot.onclick = () => selectTime(timeStr, slot);
                     container.appendChild(slot);
@@ -819,11 +906,16 @@
             detailsSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        function submitBooking() {
+        async function submitBooking() {
             const name = document.getElementById('clientName').value.trim();
             const phone = document.getElementById('clientPhone').value.trim();
             const serviceId = document.getElementById('serviceSelect').value;
-            const service = sagaServices.find(s => s.id == serviceId);
+            const service = sagaServices.find(s => String(s.id) === String(serviceId));
+
+            if (!service || !selectedDateStr || !selectedTimeStr) {
+                alert('נא לבחור טיפול, תאריך ושעה.');
+                return;
+            }
 
             if (!name || !phone) {
                 alert('נא למלא שם מלא ומספר טלפון.');
@@ -836,24 +928,34 @@
                 return;
             }
 
-            sagaBookings.push({
-                id: Date.now(),
-                name,
-                phone,
-                serviceName: service.name,
-                date: selectedDateStr,
-                time: selectedTimeStr
-            });
+            if (sagaBookings.some(b => b.date === selectedDateStr && b.time === selectedTimeStr)) {
+                alert('מצטערים, השעה שבחרת נתפסה הרגע. נא לבחור שעה אחרת.');
+                return;
+            }
 
-            localStorage.setItem('saga_bookings', JSON.stringify(sagaBookings));
-            alert(`התור נקבע בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
-            location.reload();
+            try {
+                await addDoc(bookingsColRef, {
+                    name,
+                    phone,
+                    serviceName: service.name,
+                    date: selectedDateStr,
+                    time: selectedTimeStr,
+                    createdAt: Date.now()
+                });
+                alert(`התור נקבע בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
+                document.getElementById('clientName').value = '';
+                document.getElementById('clientPhone').value = '';
+                document.getElementById('serviceSelect').value = '';
+                onServiceChange();
+            } catch (err) {
+                alert('שגיאה בקביעת התור: ' + err.message);
+            }
         }
 
-        // כניסה וניהול אדמין
         function loginAdmin() {
             const pass = document.getElementById('adminPass').value;
             if (pass === '1234') {
+                isAdminLoggedIn = true;
                 document.getElementById('adminPanel').style.display = 'block';
                 document.getElementById('loginBox').style.display = 'none';
                 initAdminPanel();
@@ -862,22 +964,24 @@
             }
         }
 
-        function initAdminPanel() {
-            document.getElementById('adminAboutText').value = sagaAbout;
-
+        function renderScheduleConfigInputs() {
             const scheduleContainer = document.getElementById('scheduleConfigContainer');
             scheduleContainer.innerHTML = '';
             for (let i = 0; i < 7; i++) {
-                const c = sagaSchedule[i];
+                const c = sagaSchedule[i] || defaultSchedule[i];
                 scheduleContainer.innerHTML += `
                     <div class="schedule-row">
                         <label><input type="checkbox" id="sch_active_${i}" ${c.active ? 'checked' : ''}> יום ${dayNamesHeb[i]}</label>
-                        <div><small>מ-</small><input type="time" id="sch_start_${i}" value="${c.start}"></div>
-                        <div><small>עד-</small><input type="time" id="sch_end_${i}" value="${c.end}"></div>
+                        <div><small>מ-</small><input type="time" id="sch_start_${i}" value="${c.start}" aria-label="שעת התחלה יום ${dayNamesHeb[i]}"></div>
+                        <div><small>עד-</small><input type="time" id="sch_end_${i}" value="${c.end}" aria-label="שעת סיום יום ${dayNamesHeb[i]}"></div>
                     </div>
                 `;
             }
+        }
 
+        function initAdminPanel() {
+            document.getElementById('adminAboutText').value = sagaAbout;
+            renderScheduleConfigInputs();
             renderAdminBlockedCalendar();
             renderAdminTables();
         }
@@ -915,84 +1019,125 @@
             }
         }
 
-        function toggleAdminBlockedDate(dateStr) {
+        async function toggleAdminBlockedDate(dateStr) {
+            let updatedBlocked;
             if (sagaBlockedDates.includes(dateStr)) {
-                sagaBlockedDates = sagaBlockedDates.filter(d => d !== dateStr);
+                updatedBlocked = sagaBlockedDates.filter(d => d !== dateStr);
             } else {
-                sagaBlockedDates.push(dateStr);
+                updatedBlocked = [...sagaBlockedDates, dateStr];
             }
-            localStorage.setItem('saga_blocked_dates', JSON.stringify(sagaBlockedDates));
-            renderAdminBlockedCalendar();
-            if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
+
+            try {
+                await setDoc(clinicSettingsRef, { blockedDates: updatedBlocked }, { merge: true });
+            } catch (err) {
+                alert('שגיאה בעדכון חסימת תאריך: ' + err.message);
+            }
         }
 
-        function saveAbout() {
-            sagaAbout = document.getElementById('adminAboutText').value;
-            localStorage.setItem('saga_about', sagaAbout);
-            alert('המידע עלייך נשמר!');
-            initClientView();
+        async function saveAbout() {
+            const newAbout = document.getElementById('adminAboutText').value;
+            try {
+                await setDoc(clinicSettingsRef, { about: newAbout }, { merge: true });
+                alert('המידע עלייך נשמר וסונכרן!');
+            } catch (err) {
+                alert('שגיאה בשמירת המידע: ' + err.message);
+            }
         }
 
-        function saveScheduleConfig() {
+        async function saveScheduleConfig() {
+            const newSchedule = {};
             for (let i = 0; i < 7; i++) {
-                sagaSchedule[i] = {
+                newSchedule[i] = {
                     active: document.getElementById(`sch_active_${i}`).checked,
                     start: document.getElementById(`sch_start_${i}`).value,
                     end: document.getElementById(`sch_end_${i}`).value
                 };
             }
-            localStorage.setItem('saga_schedule', JSON.stringify(sagaSchedule));
-            alert('שעות הפעילות עודכנו!');
-            if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
+            try {
+                await setDoc(clinicSettingsRef, { schedule: newSchedule }, { merge: true });
+                alert('שעות הפעילות עודכנו וסונכרנו!');
+            } catch (err) {
+                alert('שגיאה בשמירת שעות הפעילות: ' + err.message);
+            }
         }
 
-        function addService() {
-            const name = document.getElementById('newServiceName').value;
+        async function addService() {
+            const name = document.getElementById('newServiceName').value.trim();
             const price = document.getElementById('newServicePrice').value;
             const duration = document.getElementById('newServiceDuration').value;
             const desc = document.getElementById('newServiceDesc').value;
 
             if (!name || !price) return alert('נא למלא שם טיפול ומחיר');
 
-            sagaServices.push({ id: Date.now(), name, price, duration: duration || 60, desc });
-            localStorage.setItem('saga_services', JSON.stringify(sagaServices));
+            try {
+                await addDoc(servicesColRef, {
+                    name,
+                    price: Number(price),
+                    duration: Number(duration) || 60,
+                    desc,
+                    createdAt: Date.now()
+                });
 
-            document.getElementById('newServiceName').value = '';
-            document.getElementById('newServicePrice').value = '';
-            document.getElementById('newServiceDuration').value = '60';
-            document.getElementById('newServiceDesc').value = '';
+                document.getElementById('newServiceName').value = '';
+                document.getElementById('newServicePrice').value = '';
+                document.getElementById('newServiceDuration').value = '60';
+                document.getElementById('newServiceDesc').value = '';
 
-            initClientView();
-            renderAdminTables();
-            alert('הטיפול התווסף למערכת!');
+                alert('הטיפול התווסף למערכת וסונכרן!');
+            } catch (err) {
+                alert('שגיאה בהוספת טיפול: ' + err.message);
+            }
         }
 
-        function deleteService(id) {
-            sagaServices = sagaServices.filter(s => s.id !== id);
-            localStorage.setItem('saga_services', JSON.stringify(sagaServices));
-            initClientView();
-            renderAdminTables();
+        async function deleteService(id) {
+            try {
+                await deleteDoc(doc(db, "saga_services", id));
+            } catch (err) {
+                alert('שגיאה במחיקת הטיפול: ' + err.message);
+            }
         }
 
-        function deleteBooking(id) {
-            sagaBookings = sagaBookings.filter(b => b.id !== id);
-            localStorage.setItem('saga_bookings', JSON.stringify(sagaBookings));
-            renderAdminTables();
+        async function deleteBooking(id) {
+            try {
+                await deleteDoc(doc(db, "saga_bookings", id));
+            } catch (err) {
+                alert('שגיאה בביטול התור: ' + err.message);
+            }
         }
 
         function renderAdminTables() {
             const st = document.getElementById('adminServicesTable');
             st.innerHTML = '';
             sagaServices.forEach(s => {
-                st.innerHTML += `<tr><td>${s.name}</td><td>₪${s.price}</td><td>${s.duration || 60} דק'</td><td><button class="btn btn-danger" onclick="deleteService(${s.id})">מחיקה</button></td></tr>`;
+                st.innerHTML += `<tr><td>${s.name}</td><td>₪${s.price}</td><td>${s.duration || 60} דק'</td><td><button class="btn btn-danger" onclick="deleteService('${s.id}')">מחיקה</button></td></tr>`;
             });
 
             const bt = document.getElementById('adminBookingsTable');
             bt.innerHTML = '';
             sagaBookings.forEach(b => {
-                bt.innerHTML += `<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.serviceName}</td><td>${b.date} בשעה ${b.time}</td><td><button class="btn btn-danger" onclick="deleteBooking(${b.id})">ביטול תור</button></td></tr>`;
+                bt.innerHTML += `<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.serviceName}</td><td>${b.date} בשעה ${b.time}</td><td><button class="btn btn-danger" onclick="deleteBooking('${b.id}')">ביטול תור</button></td></tr>`;
             });
         }
+
+        Object.assign(window, {
+            onServiceChange,
+            changeMonth,
+            submitBooking,
+            searchClientBookings,
+            cancelClientBooking,
+            openServicePage,
+            closeServicePage,
+            bookFromServicePage,
+            loginAdmin,
+            saveAbout,
+            saveScheduleConfig,
+            changeAdminMonth,
+            addService,
+            deleteService,
+            deleteBooking
+        });
+
+        startRealtimeListeners();
     </script>
 </body>
 </html>
