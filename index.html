@@ -64,7 +64,7 @@
 
         header {
             background-color: var(--white);
-            padding: 25px 15px;
+            padding: 20px 15px 14px;
             text-align: center;
             box-shadow: 0 2px 10px rgba(0,0,0,0.04);
             border-bottom: 3px solid var(--primary);
@@ -73,19 +73,61 @@
         header h1 {
             margin: 0;
             color: var(--primary);
-            font-size: 2.5em;
+            font-size: 2.3em;
             letter-spacing: 2px;
         }
 
         header p {
-            margin: 5px 0 0;
+            margin: 4px 0 0;
             color: #777;
-            font-size: 1.05em;
+            font-size: 1em;
+        }
+
+        .top-tabs-bar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            padding: 8px 12px;
+        }
+
+        .top-tabs-inner {
+            max-width: 950px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .tab-btn {
+            background-color: var(--secondary);
+            color: var(--dark);
+            border: 1.5px solid #e6decb;
+            border-radius: 10px;
+            padding: 10px 8px;
+            min-height: 44px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(197, 160, 89, 0.3);
         }
 
         .container {
             max-width: 950px;
-            margin: 20px auto;
+            margin: 18px auto;
             padding: 0 15px;
         }
 
@@ -93,7 +135,7 @@
             background: var(--white);
             border-radius: 14px;
             padding: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.04);
             border: 1px solid #f0f0f0;
         }
@@ -318,12 +360,6 @@
         }
         th { background-color: var(--light-gray); }
 
-        .admin-footer {
-            text-align: center;
-            margin-top: 50px;
-            padding: 20px 15px;
-            border-top: 1px solid var(--border);
-        }
         .admin-login-box {
             max-width: 340px;
             margin: 15px auto;
@@ -357,9 +393,10 @@
         }
 
         @media (max-width: 650px) {
-            header h1 { font-size: 2.1em; }
-            .container { padding: 0 12px; margin: 15px auto; }
+            header h1 { font-size: 2em; }
+            .container { padding: 0 12px; margin: 14px auto; }
             .card { padding: 16px; border-radius: 12px; }
+            .tab-btn { font-size: 12.5px; padding: 9px 5px; }
 
             .services-grid { grid-template-columns: 1fr; }
             .cancel-search-grid { grid-template-columns: 1fr; }
@@ -407,63 +444,154 @@
         <p>קליניקת בוטיק לקוסמטיקה וטיפוח</p>
     </header>
 
+    <nav class="top-tabs-bar" aria-label="ניווט ראשי">
+        <div class="top-tabs-inner">
+            <button type="button" class="tab-btn active" id="tab-services" onclick="switchTopTab('services')">✨ טיפולים וקביעה</button>
+            <button type="button" class="tab-btn" id="tab-cancel" onclick="switchTopTab('cancel')">❌ ביטול תור</button>
+            <button type="button" class="tab-btn" id="tab-admin" onclick="switchTopTab('admin')">⚙️ ניהול</button>
+        </div>
+    </nav>
+
     <div class="container" id="mainAppView">
 
-        <div class="card" id="aboutCard" style="display: none;">
-            <h2>קצת עליי</h2>
-            <p id="aboutDisplayText" style="white-space: pre-wrap; margin-bottom: 0;"></p>
-        </div>
-
-        <div class="card">
-            <h2>הטיפולים שלנו</h2>
-            <div id="clientServicesGrid" class="services-grid"></div>
-            <p id="noServicesMsg" style="display:none; text-align:center; color:#777;">טרם נוספו טיפולים למערכת.</p>
-        </div>
-
-        <div class="card" id="bookingSection">
-            <h2>קביעת תור אונליין</h2>
-
-            <div class="form-group">
-                <label for="serviceSelect">1. בחרי טיפול:</label>
-                <select id="serviceSelect" onchange="onServiceChange()">
-                    <option value="">-- בחרי טיפול --</option>
-                </select>
+        <div id="tabContentServices">
+            <div class="card" id="aboutCard" style="display: none;">
+                <h2>קצת עליי</h2>
+                <p id="aboutDisplayText" style="white-space: pre-wrap; margin-bottom: 0;"></p>
             </div>
 
-            <div id="dateSection" style="display:none;" class="form-group">
-                <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">2. בחרי תאריך:</span>
-                <div class="calendar-header">
-                    <button class="btn" onclick="changeMonth(-1)">&#10095; קודם</button>
-                    <h3 id="calendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
-                    <button class="btn" onclick="changeMonth(1)">הבא &#10094;</button>
+            <div class="card">
+                <h2>הטיפולים שלנו</h2>
+                <div id="clientServicesGrid" class="services-grid"></div>
+                <p id="noServicesMsg" style="display:none; text-align:center; color:#777;">טרם נוספו טיפולים למערכת.</p>
+            </div>
+
+            <div class="card" id="bookingSection">
+                <h2>קביעת תור אונליין</h2>
+
+                <div class="form-group">
+                    <label for="serviceSelect">1. בחרי טיפול:</label>
+                    <select id="serviceSelect" onchange="onServiceChange()">
+                        <option value="">-- בחרי טיפול --</option>
+                    </select>
                 </div>
-                <div class="calendar-grid" id="calendarGrid"></div>
-            </div>
 
-            <div id="timeSection" style="display:none;" class="form-group">
-                <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">3. בחרי שעה פנויה:</span>
-                <div class="slots-grid" id="slotsGrid"></div>
-            </div>
+                <div id="dateSection" style="display:none;" class="form-group">
+                    <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">2. בחרי תאריך:</span>
+                    <div class="calendar-header">
+                        <button class="btn" onclick="changeMonth(-1)">&#10095; קודם</button>
+                        <h3 id="calendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
+                        <button class="btn" onclick="changeMonth(1)">הבא &#10094;</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
 
-            <div id="detailsSection" style="display:none; margin-top:20px;">
-                <hr style="margin-bottom:15px; border:0; border-top:1px solid #e0e0e0;">
-                <h3>4. פרטים אישיים לסיום ההזמנה</h3>
-                <div class="form-group"><label for="clientName">שם מלא:</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
-                <div class="form-group"><label for="clientPhone">מספר טלפון:</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
+                <div id="timeSection" style="display:none;" class="form-group">
+                    <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">3. בחרי שעה פנויה:</span>
+                    <div class="slots-grid" id="slotsGrid"></div>
+                </div>
 
-                <button class="btn" style="width:100%; font-size:1.1em; margin-top: 10px;" onclick="submitBooking()">אשרי וקבעי תור</button>
+                <div id="detailsSection" style="display:none; margin-top:20px;">
+                    <hr style="margin-bottom:15px; border:0; border-top:1px solid #e0e0e0;">
+                    <h3>4. פרטים אישיים לסיום ההזמנה</h3>
+                    <div class="form-group"><label for="clientName">שם מלא:</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
+                    <div class="form-group"><label for="clientPhone">מספר טלפון:</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
+
+                    <button class="btn" style="width:100%; font-size:1.1em; margin-top: 10px;" onclick="submitBooking()">אשרי וקבעי תור</button>
+                </div>
             </div>
         </div>
 
-        <div class="card">
-            <h2>ביטול תור קיים ❌</h2>
-            <p style="margin-top:0; font-size: 15px;">רוצה לבטל תור שנקבע? הזיני את השם ומספר הטלפון איתם נרשמת:</p>
-            <div class="cancel-search-grid">
-                <input type="text" id="cancelSearchName" placeholder="שם מלא" aria-label="שם מלא לאיתור תור">
-                <input type="tel" id="cancelSearchPhone" placeholder="מספר טלפון" aria-label="מספר טלפון לאיתור תור">
-                <button class="btn btn-outline" onclick="searchClientBookings()">איתור תור</button>
+        <div id="tabContentCancel" style="display:none;">
+            <div class="card">
+                <h2>ביטול תור קיים ❌</h2>
+                <p style="margin-top:0; font-size: 15px;">רוצה לבטל תור שנקבע? הזיני את השם ומספר הטלפון איתם נרשמת:</p>
+                <div class="cancel-search-grid">
+                    <input type="text" id="cancelSearchName" placeholder="שם מלא" aria-label="שם מלא לאיתור תור">
+                    <input type="tel" id="cancelSearchPhone" placeholder="מספר טלפון" aria-label="מספר טלפון לאיתור תור">
+                    <button class="btn btn-outline" onclick="searchClientBookings()">איתור תור</button>
+                </div>
+                <div id="cancelResultsContainer" style="margin-top: 15px;"></div>
             </div>
-            <div id="cancelResultsContainer" style="margin-top: 15px;"></div>
+        </div>
+
+        <div id="tabContentAdmin" style="display:none;">
+            <div class="card" style="text-align: center;">
+                <p style="margin:0 0 8px 0; color:#666; font-size: 15px; font-weight: bold;">כניסת מנהל מערכת</p>
+                <div class="admin-login-box" id="loginBox">
+                    <input type="password" id="adminPass" placeholder="הכניסי קוד" aria-label="קוד מנהל מערכת">
+                    <button class="btn" onclick="loginAdmin()">כניסה</button>
+                </div>
+            </div>
+
+            <div id="adminPanel" style="display:none; text-align: right;">
+                <div class="card">
+                    <h2>פנאל ניהול SAGA ⚙️</h2>
+
+                    <h3>עריכת מדור "קצת עליי"</h3>
+                    <div class="form-group">
+                        <label for="adminAboutText">תיאור הקליניקה והניסיון:</label>
+                        <textarea id="adminAboutText" rows="4" placeholder="כתוב כאן על עצמך, הניסיון שלך והאווירה בקליניקה..."></textarea>
+                    </div>
+                    <button class="btn" style="width: 100%;" onclick="saveAbout()">שמירת קצת עליי</button>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>הגדרת ימים ושעות פעילות בשבוע</h3>
+                    <div id="scheduleConfigContainer"></div>
+                    <button class="btn" style="width: 100%; margin-top: 10px;" onclick="saveScheduleConfig()">שמירת שעות פעילות</button>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>חסימת ימים בלוח השנה 🚫</h3>
+                    <p style="margin-top:0; font-size:14px; color:#666;">לחצי על כל יום בלוח כדי לחסום אותו באדום עם ✕ או לשחרר חסימה:</p>
+                    <div class="calendar-header">
+                        <button class="btn" onclick="changeAdminMonth(-1)">&#10095; קודם</button>
+                        <h3 id="adminCalendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
+                        <button class="btn" onclick="changeAdminMonth(1)">הבא &#10094;</button>
+                    </div>
+                    <div class="calendar-grid" id="adminBlockedCalendarGrid"></div>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>הוספת טיפול חדש</h3>
+                    <div class="form-group">
+                        <label for="newServiceName">שם הטיפול:</label>
+                        <input type="text" id="newServiceName" placeholder="שם הטיפול">
+                    </div>
+                    <div class="form-group">
+                        <label for="newServicePrice">מחיר (₪):</label>
+                        <input type="number" id="newServicePrice" placeholder="מחיר (₪)">
+                    </div>
+                    <div class="form-group">
+                        <label for="newServiceDuration">משך הטיפול בדקות:</label>
+                        <input type="number" id="newServiceDuration" placeholder="משך הטיפול בדקות (לדוגמה: 60)" value="60">
+                    </div>
+                    <div class="form-group">
+                        <label for="newServiceDesc">תיאור הטיפול:</label>
+                        <textarea id="newServiceDesc" rows="3" placeholder="תיאור מפורט של הטיפול"></textarea>
+                    </div>
+                    <button class="btn" style="width: 100%;" onclick="addService()">שמור טיפול במערכת</button>
+
+                    <h3 style="margin-top: 30px;">הטיפולים שקיימים</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>שם הטיפול</th><th>מחיר</th><th>משך (דקות)</th><th>פעולה</th></tr></thead>
+                            <tbody id="adminServicesTable"></tbody>
+                        </table>
+                    </div>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>תורים שהוזמנו ביומן</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>שם הלקוחה</th><th>טלפון</th><th>טיפול</th><th>תאריך ושעה</th><th>פעולה</th></tr></thead>
+                            <tbody id="adminBookingsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -478,83 +606,6 @@
             </div>
             <div style="font-size: 1.05em; line-height: 1.7; margin-bottom: 25px; white-space: pre-wrap;" id="spDesc"></div>
             <button class="btn" style="width: 100%; font-size: 1.15em;" onclick="bookFromServicePage()">קבעי תור לטיפול זה</button>
-        </div>
-    </div>
-
-    <div class="admin-footer">
-        <p style="margin:0; color:#666; font-size: 14px;">כניסת מנהל מערכת</p>
-        <div class="admin-login-box" id="loginBox">
-            <input type="password" id="adminPass" placeholder="הכניסי קוד" aria-label="קוד מנהל מערכת">
-            <button class="btn" onclick="loginAdmin()">כניסה</button>
-        </div>
-
-        <div id="adminPanel" style="display:none; text-align: right;" class="container">
-            <div class="card">
-                <h2>פנאל ניהול SAGA ⚙️</h2>
-
-                <h3>עריכת מדור "קצת עליי"</h3>
-                <div class="form-group">
-                    <label for="adminAboutText">תיאור הקליניקה והניסיון:</label>
-                    <textarea id="adminAboutText" rows="4" placeholder="כתוב כאן על עצמך, הניסיון שלך והאווירה בקליניקה..."></textarea>
-                </div>
-                <button class="btn" style="width: 100%;" onclick="saveAbout()">שמירת קצת עליי</button>
-
-                <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
-
-                <h3>הגדרת ימים ושעות פעילות בשבוע</h3>
-                <div id="scheduleConfigContainer"></div>
-                <button class="btn" style="width: 100%; margin-top: 10px;" onclick="saveScheduleConfig()">שמירת שעות פעילות</button>
-
-                <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
-
-                <h3>חסימת ימים בלוח השנה 🚫</h3>
-                <p style="margin-top:0; font-size:14px; color:#666;">לחצי על כל יום בלוח כדי לחסום אותו באדום עם ✕ או לשחרר חסימה:</p>
-                <div class="calendar-header">
-                    <button class="btn" onclick="changeAdminMonth(-1)">&#10095; קודם</button>
-                    <h3 id="adminCalendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
-                    <button class="btn" onclick="changeAdminMonth(1)">הבא &#10094;</button>
-                </div>
-                <div class="calendar-grid" id="adminBlockedCalendarGrid"></div>
-
-                <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
-
-                <h3>הוספת טיפול חדש</h3>
-                <div class="form-group">
-                    <label for="newServiceName">שם הטיפול:</label>
-                    <input type="text" id="newServiceName" placeholder="שם הטיפול">
-                </div>
-                <div class="form-group">
-                    <label for="newServicePrice">מחיר (₪):</label>
-                    <input type="number" id="newServicePrice" placeholder="מחיר (₪)">
-                </div>
-                <div class="form-group">
-                    <label for="newServiceDuration">משך הטיפול בדקות:</label>
-                    <input type="number" id="newServiceDuration" placeholder="משך הטיפול בדקות (לדוגמה: 60)" value="60">
-                </div>
-                <div class="form-group">
-                    <label for="newServiceDesc">תיאור הטיפול:</label>
-                    <textarea id="newServiceDesc" rows="3" placeholder="תיאור מפורט של הטיפול"></textarea>
-                </div>
-                <button class="btn" style="width: 100%;" onclick="addService()">שמור טיפול במערכת</button>
-
-                <h3 style="margin-top: 30px;">הטיפולים שקיימים</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>שם הטיפול</th><th>מחיר</th><th>משך (דקות)</th><th>פעולה</th></tr></thead>
-                        <tbody id="adminServicesTable"></tbody>
-                    </table>
-                </div>
-
-                <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
-
-                <h3>תורים שהוזמנו ביומן</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>שם הלקוחה</th><th>טלפון</th><th>טיפול</th><th>תאריך ושעה</th><th>פעולה</th></tr></thead>
-                        <tbody id="adminBookingsTable"></tbody>
-                    </table>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -614,6 +665,21 @@
         let activeServiceForPage = null;
         let isAdminLoggedIn = false;
         let shownFirebaseAlert = false;
+
+        function switchTopTab(tabName) {
+            document.getElementById('servicePageView').style.display = 'none';
+            document.getElementById('mainAppView').style.display = 'block';
+
+            document.getElementById('tabContentServices').style.display = (tabName === 'services') ? 'block' : 'none';
+            document.getElementById('tabContentCancel').style.display = (tabName === 'cancel') ? 'block' : 'none';
+            document.getElementById('tabContentAdmin').style.display = (tabName === 'admin') ? 'block' : 'none';
+
+            document.getElementById('tab-services').classList.toggle('active', tabName === 'services');
+            document.getElementById('tab-cancel').classList.toggle('active', tabName === 'cancel');
+            document.getElementById('tab-admin').classList.toggle('active', tabName === 'admin');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
         function handleFirestoreError(err) {
             console.error("Firestore error:", err);
@@ -801,6 +867,7 @@
         function closeServicePage() {
             document.getElementById('servicePageView').style.display = 'none';
             document.getElementById('mainAppView').style.display = 'block';
+            switchTopTab('services');
         }
 
         function bookFromServicePage() {
@@ -987,7 +1054,7 @@
             if (pass === '1234') {
                 isAdminLoggedIn = true;
                 document.getElementById('adminPanel').style.display = 'block';
-                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('loginBox').parentElement.style.display = 'none';
                 initAdminPanel();
             } else {
                 alert('קוד שגוי!');
@@ -1150,6 +1217,7 @@
         }
 
         Object.assign(window, {
+            switchTopTab,
             onServiceChange,
             changeMonth,
             submitBooking,
