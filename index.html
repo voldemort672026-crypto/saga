@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SAGA — קליניקת בוטיק לקוסמטיקה</title>
+    <title>SAGA - קליניקת בוטיק לקוסמטיקה</title>
     <meta name="apple-mobile-web-app-title" content="SAGA">
     <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
     <script>
@@ -13,44 +13,39 @@
             canvas.height = 180;
             const ctx = canvas.getContext('2d');
 
-            ctx.fillStyle = '#f8f5f0';
+            ctx.fillStyle = '#fbf9f5';
             ctx.fillRect(0, 0, 180, 180);
 
-            ctx.strokeStyle = '#b6914c';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(18, 18, 144, 144);
+            ctx.strokeStyle = '#c5a059';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(16, 16, 148, 148);
 
-            ctx.fillStyle = '#1f1d1a';
-            ctx.font = '500 34px Georgia, "Times New Roman", serif';
+            ctx.fillStyle = '#c5a059';
+            ctx.font = 'bold 38px Georgia, serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('S A G A', 90, 86);
+            ctx.fillText('SAGA', 90, 84);
 
             ctx.fillStyle = '#8b6d37';
-            ctx.font = '500 9px sans-serif';
-            ctx.fillText('ATELIER & CLINIC', 90, 118);
+            ctx.font = '11px sans-serif';
+            ctx.fillText('BOUTIQUE CLINIC', 90, 118);
 
             document.getElementById('appleTouchIcon').href = canvas.toDataURL('image/png');
         })();
     </script>
     <style>
         :root {
-            --bg-canvas: #f8f5f0;
-            --bg-surface: #ffffff;
-            --bg-soft: #f2ede4;
-            --ink-primary: #1f1d1a;
-            --ink-secondary: #5e584f;
-            --ink-muted: #8c857b;
-            --accent: #b6914c;
-            --accent-deep: #8d6d31;
-            --accent-tint: rgba(182, 145, 76, 0.11);
-            --hairline: #e6dfd3;
-            --danger: #a63a3a;
-            --danger-bg: #fdf2f2;
-            --danger-border: #e3b5b5;
-            --radius-card: 16px;
-            --radius-control: 10px;
-            --shadow-subtle: 0 8px 28px rgba(31, 29, 26, 0.045);
+            --primary: #c5a059;
+            --primary-dark: #9f7c3a;
+            --bg-page: #faf8f4;
+            --bg-card: #ffffff;
+            --bg-soft: #f5f1ea;
+            --ink: #2b2926;
+            --ink-muted: #6e6961;
+            --border: #e6e0d5;
+            --blocked-bg: #fde8e8;
+            --blocked-border: #e55353;
+            --blocked-text: #b91c1c;
         }
 
         * {
@@ -59,414 +54,314 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 0 0 92px 0;
-            background-color: var(--bg-canvas);
-            color: var(--ink-primary);
+            padding: 0 0 85px 0;
+            background-color: var(--bg-page);
+            color: var(--ink);
             line-height: 1.65;
             overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* Editorial Masthead */
-        .site-header {
-            background-color: var(--bg-surface);
-            padding: 26px 20px 20px;
-            text-align: center;
-            border-bottom: 1px solid var(--hairline);
-        }
-
-        .brand-mark {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 2.35em;
-            font-weight: 500;
-            letter-spacing: 0.24em;
-            color: var(--ink-primary);
-            margin: 0;
-            line-height: 1.1;
-        }
-
-        .brand-tagline {
-            margin: 8px 0 0;
-            font-size: 0.78em;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--accent-deep);
-            font-weight: 600;
-        }
-
-        .brand-subtitle {
-            margin: 4px 0 0;
-            font-size: 0.94em;
-            color: var(--ink-secondary);
-        }
-
-        /* Top Navigation Tabs */
-        .tabs-nav {
+        /* Header with clean top navigation links like the reference */
+        .top-header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 800;
-            background-color: rgba(248, 245, 240, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--hairline);
-            padding: 10px 14px;
         }
 
-        .tabs-list {
-            max-width: 820px;
+        .header-inner {
+            max-width: 980px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            background: var(--bg-soft);
-            padding: 4px;
-            border-radius: 12px;
-            border: 1px solid var(--hairline);
-        }
-
-        .tab-trigger {
-            appearance: none;
-            border: none;
-            background: transparent;
-            color: var(--ink-secondary);
-            padding: 10px 10px;
-            min-height: 42px;
-            border-radius: 9px;
-            font-family: inherit;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            padding: 12px 18px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .brand-logo-circle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-emblem {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--primary);
+            background-color: var(--bg-soft);
+            color: var(--primary-dark);
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
+            font-family: Georgia, serif;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 1.35em;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--primary-dark);
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            line-height: 1.2;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .nav-link-btn {
+            appearance: none;
+            background: transparent;
+            border: none;
+            padding: 6px 2px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.18s ease;
             white-space: nowrap;
         }
 
-        .tab-trigger:hover {
-            color: var(--ink-primary);
+        .nav-link-btn:hover {
+            color: var(--primary-dark);
         }
 
-        .tab-trigger.is-active {
-            background-color: var(--bg-surface);
-            color: var(--ink-primary);
-            box-shadow: 0 2px 8px rgba(31, 29, 26, 0.07);
+        .nav-link-btn.active {
+            color: var(--primary-dark);
+            font-weight: 700;
         }
 
-        .tab-trigger.is-active::after {
+        .nav-link-btn.active::after {
             content: "";
-            display: inline-block;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background-color: var(--accent);
-            margin-right: 7px;
+            position: absolute;
+            right: 0;
+            left: 0;
+            bottom: -2px;
+            height: 2px;
+            background-color: var(--primary);
+            border-radius: 2px;
         }
 
         .container {
-            max-width: 820px;
+            max-width: 920px;
             margin: 22px auto;
             padding: 0 16px;
         }
 
         .card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--hairline);
-            border-radius: var(--radius-card);
-            padding: 24px;
-            margin-bottom: 18px;
-            box-shadow: var(--shadow-subtle);
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+            border: 1px solid var(--border);
         }
 
-        .section-kicker {
-            font-size: 0.72em;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent-deep);
-            font-weight: 700;
-            margin: 0 0 4px 0;
+        h2, h3 {
+            color: var(--primary-dark);
+            margin-top: 0;
         }
 
-        h2 {
-            font-family: Georgia, "Times New Roman", serif;
-            font-weight: 500;
-            font-size: 1.45em;
-            color: var(--ink-primary);
-            margin: 0 0 14px 0;
-        }
-
-        h3 {
-            font-size: 1.05em;
-            font-weight: 600;
-            color: var(--ink-primary);
-            margin: 0 0 12px 0;
-        }
-
-        .divider {
-            height: 1px;
-            background-color: var(--hairline);
-            border: 0;
-            margin: 24px 0;
-        }
-
-        /* Buttons */
         .btn {
-            background-color: var(--ink-primary);
-            color: var(--bg-surface);
-            border: 1px solid var(--ink-primary);
-            padding: 12px 20px;
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 12px 18px;
             min-height: 46px;
-            border-radius: var(--radius-control);
+            border-radius: 8px;
             cursor: pointer;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 600;
-            transition: background-color 0.18s ease, transform 0.1s ease, border-color 0.18s ease;
+            font-size: 15.5px;
+            font-weight: bold;
+            transition: transform 0.1s, background-color 0.2s;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
 
-        .btn:hover {
-            background-color: #35312c;
-            border-color: #35312c;
+        .btn:active { transform: scale(0.97); }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-danger { background-color: #d9534f; }
+        .btn-danger:hover { background-color: #c9302c; }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary-dark);
         }
-
-        .btn:active {
-            transform: scale(0.985);
-        }
-
-        .btn-gold {
-            background-color: var(--accent);
-            border-color: var(--accent);
+        .btn-outline:hover {
+            background-color: var(--primary);
             color: #ffffff;
         }
 
-        .btn-gold:hover {
-            background-color: var(--accent-deep);
-            border-color: var(--accent-deep);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid var(--hairline);
-            color: var(--ink-primary);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent);
-            background-color: var(--accent-tint);
-        }
-
-        .btn-danger {
-            background-color: var(--danger-bg);
-            border: 1px solid var(--danger-border);
-            color: var(--danger);
-        }
-
-        .btn-danger:hover {
-            background-color: #f8e3e3;
-        }
-
-        /* Forms */
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--ink-primary);
-        }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 14.5px; }
 
         input, select, textarea {
             width: 100%;
-            padding: 12px 14px;
+            padding: 12px;
             min-height: 46px;
-            border: 1px solid var(--hairline);
-            border-radius: var(--radius-control);
-            font-size: 15.5px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
             font-family: inherit;
-            background-color: var(--bg-surface);
-            color: var(--ink-primary);
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-
-        input::placeholder, textarea::placeholder {
-            color: var(--ink-muted);
+            background-color: var(--bg-card);
+            color: var(--ink);
         }
 
         input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-tint);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
         }
 
-        /* Services Grid */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 15px;
         }
 
         .service-card {
-            border: 1px solid var(--hairline);
-            border-radius: 12px;
-            padding: 20px 18px;
-            background-color: var(--bg-canvas);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            background: var(--bg-soft);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .service-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-1px);
-        }
-
-        .service-title {
-            margin: 0 0 8px 0;
-            font-size: 1.08em;
-            font-weight: 600;
-            color: var(--ink-primary);
-        }
-
-        .service-meta {
-            font-size: 0.92em;
-            color: var(--accent-deep);
-            font-weight: 600;
-            margin: 0 0 16px 0;
         }
 
         .service-card .btn {
             width: 100%;
-            min-height: 42px;
-            padding: 9px 14px;
-            font-size: 14px;
+            margin-top: 10px;
         }
 
-        /* Service Detail View */
-        #servicePageView {
-            display: none;
-        }
-
+        #servicePageView { display: none; }
         .service-page-header {
-            border-bottom: 1px solid var(--hairline);
-            padding-bottom: 16px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 12px;
             margin-bottom: 20px;
         }
 
-        /* Calendar & Time Slots */
         .calendar-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 15px;
             gap: 10px;
         }
-
         .calendar-header .btn {
-            min-height: 38px;
-            padding: 7px 14px;
-            font-size: 13.5px;
+            padding: 8px 14px;
+            min-height: 40px;
+            font-size: 14px;
         }
-
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 6px;
             text-align: center;
         }
-
         .day-name {
-            font-weight: 600;
-            color: var(--ink-muted);
-            padding: 6px 0;
-            font-size: 12.5px;
+            font-weight: bold;
+            background: var(--bg-soft);
+            padding: 8px 0;
+            border-radius: 6px;
+            font-size: 14px;
         }
-
         .day-cell {
             min-height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--hairline);
-            border-radius: 9px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             cursor: pointer;
-            background-color: var(--bg-surface);
-            color: var(--ink-primary);
-            transition: all 0.15s ease;
-            font-size: 14.5px;
+            background: var(--bg-card);
+            transition: 0.15s;
+            font-size: 15px;
             user-select: none;
         }
-
         .day-cell:hover:not(.disabled):not(.admin-blocked) {
-            border-color: var(--accent);
-            background-color: var(--accent-tint);
+            background: var(--primary);
+            color: #ffffff;
         }
-
         .day-cell.selected {
-            background-color: var(--ink-primary);
-            color: var(--bg-surface);
-            border-color: var(--ink-primary);
-            font-weight: 600;
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-weight: bold;
+            border-color: var(--primary-dark);
         }
-
         .day-cell.disabled {
-            background-color: #f5f3ef;
-            color: #c5bfb5;
+            background: #f6f5f2;
+            color: #c5c0b7;
             cursor: not-allowed;
             border-color: #ece8e0;
         }
-
         .day-cell.admin-blocked {
-            background-color: var(--danger-bg);
-            border-color: var(--danger-border);
-            color: var(--danger);
-            font-weight: 600;
+            background-color: var(--blocked-bg);
+            border: 1.5px solid var(--blocked-border);
+            color: var(--blocked-text);
+            font-weight: bold;
         }
 
         .slots-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-            gap: 8px;
-            margin-top: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
         }
-
         .time-slot {
-            min-height: 42px;
+            min-height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--hairline);
-            border-radius: 9px;
+            border: 1.5px solid var(--primary);
+            border-radius: 8px;
             cursor: pointer;
-            background-color: var(--bg-surface);
-            color: var(--ink-primary);
-            font-weight: 600;
-            font-size: 14px;
+            background: #fff;
+            font-weight: bold;
+            font-size: 15px;
             user-select: none;
-            transition: all 0.15s ease;
         }
-
-        .time-slot:hover {
-            border-color: var(--accent);
-            background-color: var(--accent-tint);
-        }
-
         .time-slot.selected {
-            background-color: var(--accent);
-            border-color: var(--accent);
+            background: var(--primary);
             color: #ffffff;
         }
 
-        /* Cancel Booking */
         .cancel-search-grid {
             display: grid;
             grid-template-columns: 1fr 1fr auto;
@@ -474,10 +369,10 @@
         }
 
         .cancel-item {
-            border: 1px solid var(--hairline);
-            background-color: var(--bg-canvas);
-            padding: 16px;
-            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-soft);
+            padding: 15px;
+            border-radius: 10px;
             margin-top: 12px;
             display: flex;
             justify-content: space-between;
@@ -485,60 +380,75 @@
             gap: 12px;
         }
 
-        /* Tables */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50px;
+            padding: 12px 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            z-index: 900;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            transform: scale(1.03);
+        }
+        .whatsapp-float svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+            flex-shrink: 0;
+        }
+
         .table-responsive {
             width: 100%;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
-            margin-top: 12px;
-            border: 1px solid var(--hairline);
-            border-radius: 10px;
+            margin-top: 15px;
+            border-radius: 8px;
         }
-
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 460px;
-            background-color: var(--bg-surface);
+            margin-top: 15px;
+            min-width: 480px;
         }
-
+        .table-responsive table { margin-top: 0; }
         th, td {
-            border-bottom: 1px solid var(--hairline);
-            padding: 11px 12px;
+            border: 1px solid var(--border);
+            padding: 10px;
             text-align: right;
             font-size: 14px;
         }
+        th { background-color: var(--bg-soft); }
 
-        th {
-            background-color: var(--bg-canvas);
-            color: var(--ink-secondary);
-            font-weight: 600;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* Admin Login & Schedule */
         .admin-login-box {
             max-width: 340px;
-            margin: 14px auto 0;
+            margin: 15px auto;
             display: flex;
             gap: 10px;
         }
 
         .schedule-row {
             display: grid;
-            grid-template-columns: 1.15fr 1fr 1fr;
+            grid-template-columns: 1.1fr 1fr 1fr;
             gap: 10px;
             align-items: center;
             margin-bottom: 10px;
-            padding: 12px 14px;
-            background-color: var(--bg-canvas);
-            border-radius: 10px;
-            border: 1px solid var(--hairline);
+            padding: 12px;
+            background: var(--bg-soft);
+            border-radius: 8px;
+            border: 1px solid var(--border);
         }
-
         .schedule-row label {
             margin: 0;
             display: flex;
@@ -546,55 +456,37 @@
             gap: 8px;
             cursor: pointer;
         }
-
         .schedule-row input[type="checkbox"] {
-            width: 19px;
-            height: 19px;
+            width: 20px;
+            height: 20px;
             min-height: auto;
             margin: 0;
-            accent-color: var(--accent-deep);
         }
 
-        /* Floating WhatsApp Button */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 18px;
-            left: 18px;
-            background-color: #1f1d1a;
-            color: #ffffff;
-            border: 1px solid rgba(182, 145, 76, 0.45);
-            border-radius: 999px;
-            padding: 11px 17px;
-            box-shadow: 0 8px 24px rgba(31, 29, 26, 0.18);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            z-index: 900;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .whatsapp-float:hover {
-            background-color: #2f2c27;
-            transform: translateY(-2px);
-        }
-
-        .whatsapp-float svg {
-            width: 19px;
-            height: 19px;
-            fill: #34d369;
-            flex-shrink: 0;
+        @media (max-width: 720px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: center;
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .brand-box {
+                align-items: center;
+                text-align: center;
+            }
+            .header-nav {
+                justify-content: center;
+                gap: 12px;
+            }
+            .nav-link-btn {
+                font-size: 13px;
+                padding: 4px 2px;
+            }
         }
 
         @media (max-width: 650px) {
-            .site-header { padding: 20px 16px 16px; }
-            .brand-mark { font-size: 2em; }
-            .container { padding: 0 12px; margin: 16px auto; }
-            .card { padding: 18px 16px; border-radius: 14px; }
-            .tab-trigger { font-size: 12.5px; padding: 9px 6px; }
-            .tab-trigger.is-active::after { display: none; }
+            .container { padding: 0 12px; margin: 14px auto; }
+            .card { padding: 16px; border-radius: 12px; }
 
             .services-grid { grid-template-columns: 1fr; }
             .cancel-search-grid { grid-template-columns: 1fr; }
@@ -605,7 +497,7 @@
             }
             .cancel-item .btn {
                 width: 100%;
-                margin-top: 6px;
+                margin-top: 8px;
             }
 
             .schedule-row {
@@ -614,13 +506,15 @@
             }
             .schedule-row label {
                 grid-column: 1 / -1;
-                padding-bottom: 6px;
-                border-bottom: 1px solid var(--hairline);
+                padding-bottom: 4px;
+                border-bottom: 1px solid var(--border);
             }
 
             .calendar-grid { gap: 4px; }
             .day-cell { min-height: 42px; font-size: 14px; }
+
             .slots-grid { grid-template-columns: repeat(3, 1fr); }
+
             .admin-login-box { flex-direction: column; }
             .admin-login-box .btn { width: 100%; }
         }
@@ -632,171 +526,170 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
             <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.6 66.4 14 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
         </svg>
-        <span>וואטסאפ</span>
+        <span>דברי איתי בוואטסאפ</span>
     </a>
 
-    <header class="site-header">
-        <h1 class="brand-mark">S A G A</h1>
-        <p class="brand-tagline">Cosmetic Boutique Clinic</p>
-        <p class="brand-subtitle">קליניקת בוטיק לקוסמטיקה וטיפוח</p>
-    </header>
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="brand-box" onclick="switchTopTab('services')">
+                <div class="brand-logo-circle">
+                    <span class="brand-emblem">S</span>
+                    <div class="brand-title-group">
+                        <span class="brand-name">SAGA</span>
+                        <span class="brand-sub">קליניקת בוטיק לקוסמטיקה וטיפוח</span>
+                    </div>
+                </div>
+            </div>
 
-    <nav class="tabs-nav" aria-label="לשוניות ניווט">
-        <div class="tabs-list" role="tablist">
-            <button type="button" role="tab" aria-selected="true" class="tab-trigger is-active" id="tab-services" onclick="switchTopTab('services')">טיפולים וקביעה</button>
-            <button type="button" role="tab" aria-selected="false" class="tab-trigger" id="tab-cancel" onclick="switchTopTab('cancel')">ביטול תור</button>
-            <button type="button" role="tab" aria-selected="false" class="tab-trigger" id="tab-admin" onclick="switchTopTab('admin')">ניהול</button>
+            <nav class="header-nav" aria-label="תפריט עליון">
+                <button type="button" class="nav-link-btn active" id="nav-services" onclick="switchTopTab('services')">הטיפולים שלי</button>
+                <button type="button" class="nav-link-btn" id="nav-booking" onclick="switchTopTab('booking')">קביעת תור</button>
+                <button type="button" class="nav-link-btn" id="nav-about" onclick="switchTopTab('about')">קצת עליי</button>
+                <button type="button" class="nav-link-btn" id="nav-cancel" onclick="switchTopTab('cancel')">ביטול תור</button>
+                <button type="button" class="nav-link-btn" id="nav-admin" onclick="switchTopTab('admin')">ניהול</button>
+            </nav>
         </div>
-    </nav>
+    </header>
 
     <div class="container" id="mainAppView">
 
         <div id="tabContentServices">
-            <div class="card" id="aboutCard" style="display: none;">
-                <p class="section-kicker">אודות הקליניקה</p>
-                <h2>קצת עליי</h2>
-                <p id="aboutDisplayText" style="white-space: pre-wrap; margin-bottom: 0; color: var(--ink-secondary);"></p>
-            </div>
-
             <div class="card">
-                <p class="section-kicker">תפריט טיפולים</p>
                 <h2>הטיפולים שלנו</h2>
                 <div id="clientServicesGrid" class="services-grid"></div>
-                <p id="noServicesMsg" style="display:none; text-align:center; color:var(--ink-muted); margin: 12px 0;">טרם נוספו טיפולים למערכת.</p>
+                <p id="noServicesMsg" style="display:none; text-align:center; color:#777;">טרם נוספו טיפולים למערכת.</p>
             </div>
+        </div>
 
+        <div id="tabContentBooking" style="display:none;">
             <div class="card" id="bookingSection">
-                <p class="section-kicker">יומן פנוי</p>
                 <h2>קביעת תור אונליין</h2>
 
                 <div class="form-group">
-                    <label for="serviceSelect">בחירת טיפול</label>
+                    <label for="serviceSelect">1. בחרי טיפול:</label>
                     <select id="serviceSelect" onchange="onServiceChange()">
-                        <option value="">בחרי טיפול מהרשימה</option>
+                        <option value="">-- בחרי טיפול --</option>
                     </select>
                 </div>
 
                 <div id="dateSection" style="display:none;" class="form-group">
-                    <label>בחירת תאריך</label>
+                    <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">2. בחרי תאריך:</span>
                     <div class="calendar-header">
-                        <button type="button" class="btn btn-outline" onclick="changeMonth(-1)">חודש קודם</button>
-                        <h3 id="calendarMonthYear" style="margin:0; font-size: 1em;"></h3>
-                        <button type="button" class="btn btn-outline" onclick="changeMonth(1)">חודש הבא</button>
+                        <button type="button" class="btn" onclick="changeMonth(-1)">&#10095; קודם</button>
+                        <h3 id="calendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
+                        <button type="button" class="btn" onclick="changeMonth(1)">הבא &#10094;</button>
                     </div>
                     <div class="calendar-grid" id="calendarGrid"></div>
                 </div>
 
                 <div id="timeSection" style="display:none;" class="form-group">
-                    <label>בחירת שעה פנויה</label>
+                    <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">3. בחרי שעה פנויה:</span>
                     <div class="slots-grid" id="slotsGrid"></div>
                 </div>
 
                 <div id="detailsSection" style="display:none; margin-top:20px;">
-                    <hr class="divider">
-                    <h3>פרטים לסיום ההזמנה</h3>
-                    <div class="form-group">
-                        <label for="clientName">שם מלא</label>
-                        <input type="text" id="clientName" placeholder="הכניסי שם מלא" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="clientPhone">מספר טלפון</label>
-                        <input type="tel" id="clientPhone" placeholder="050-0000000" required>
-                    </div>
+                    <hr style="margin-bottom:15px; border:0; border-top:1px solid #e0e0e0;">
+                    <h3>4. פרטים אישיים לסיום ההזמנה</h3>
+                    <div class="form-group"><label for="clientName">שם מלא:</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
+                    <div class="form-group"><label for="clientPhone">מספר טלפון:</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
 
-                    <button type="button" class="btn btn-gold" style="width:100%; margin-top: 8px;" onclick="submitBooking()">אישור וקביעת תור</button>
+                    <button type="button" class="btn" style="width:100%; font-size:1.1em; margin-top: 10px;" onclick="submitBooking()">אשרי וקבעי תור</button>
                 </div>
+            </div>
+        </div>
+
+        <div id="tabContentAbout" style="display:none;">
+            <div class="card">
+                <h2>קצת עליי</h2>
+                <p id="aboutDisplayText" style="white-space: pre-wrap; margin-bottom: 0; color: var(--ink-muted);">טרם הוזן מידע במדור זה.</p>
             </div>
         </div>
 
         <div id="tabContentCancel" style="display:none;">
             <div class="card">
-                <p class="section-kicker">ניהול הזמנה</p>
-                <h2>ביטול תור קיים</h2>
-                <p style="margin-top:0; font-size: 14.5px; color: var(--ink-secondary);">הזיני את השם ומספר הטלפון איתם נקבע התור כדי לאתר אותו ולבטל.</p>
+                <h2>ביטול תור קיים ❌</h2>
+                <p style="margin-top:0; font-size: 15px;">רוצה לבטל תור שנקבע? הזיני את השם ומספר הטלפון איתם נרשמת:</p>
                 <div class="cancel-search-grid">
                     <input type="text" id="cancelSearchName" placeholder="שם מלא" aria-label="שם מלא לאיתור תור">
                     <input type="tel" id="cancelSearchPhone" placeholder="מספר טלפון" aria-label="מספר טלפון לאיתור תור">
                     <button type="button" class="btn btn-outline" onclick="searchClientBookings()">איתור תור</button>
                 </div>
-                <div id="cancelResultsContainer" style="margin-top: 14px;"></div>
+                <div id="cancelResultsContainer" style="margin-top: 15px;"></div>
             </div>
         </div>
 
         <div id="tabContentAdmin" style="display:none;">
             <div class="card" id="adminLoginCard" style="text-align: center;">
-                <p class="section-kicker">גישה מאובטחת</p>
-                <h2>כניסת מנהל</h2>
-                <p style="margin:0; font-size: 14px; color: var(--ink-secondary);">הזיני את קוד הגישה לניהול הקליניקה</p>
+                <p style="margin:0; color:#666; font-size: 14px;">כניסת מנהל מערכת</p>
                 <div class="admin-login-box" id="loginBox">
-                    <input type="password" id="adminPass" placeholder="קוד מנהל" aria-label="קוד מנהל מערכת">
-                    <button type="button" class="btn btn-gold" onclick="loginAdmin()">כניסה</button>
+                    <input type="password" id="adminPass" placeholder="הכניסי קוד" aria-label="קוד מנהל מערכת">
+                    <button type="button" class="btn" onclick="loginAdmin()">כניסה</button>
                 </div>
             </div>
 
-            <div id="adminPanel" style="display:none;">
+            <div id="adminPanel" style="display:none; text-align: right;">
                 <div class="card">
-                    <p class="section-kicker">מרכז בקרה</p>
-                    <h2>ניהול SAGA</h2>
+                    <h2>פנאל ניהול SAGA ⚙️</h2>
 
-                    <h3>עריכת "קצת עליי"</h3>
+                    <h3>עריכת מדור "קצת עליי"</h3>
                     <div class="form-group">
-                        <label for="adminAboutText">תיאור הקליניקה והניסיון</label>
-                        <textarea id="adminAboutText" rows="4" placeholder="כתבי כאן על עצמך, הניסיון והאווירה בקליניקה..."></textarea>
+                        <label for="adminAboutText">תיאור הקליניקה והניסיון:</label>
+                        <textarea id="adminAboutText" rows="4" placeholder="כתוב כאן על עצמך, הניסיון שלך והאווירה בקליניקה..."></textarea>
                     </div>
-                    <button type="button" class="btn" style="width: 100%;" onclick="saveAbout()">שמירת תוכן אודות</button>
+                    <button type="button" class="btn" style="width: 100%;" onclick="saveAbout()">שמירת קצת עליי</button>
 
-                    <hr class="divider">
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
-                    <h3>שעות וימי פעילות שבועיים</h3>
+                    <h3>הגדרת ימים ושעות פעילות בשבוע</h3>
                     <div id="scheduleConfigContainer"></div>
-                    <button type="button" class="btn" style="width: 100%; margin-top: 8px;" onclick="saveScheduleConfig()">שמירת שעות פעילות</button>
+                    <button type="button" class="btn" style="width: 100%; margin-top: 10px;" onclick="saveScheduleConfig()">שמירת שעות פעילות</button>
 
-                    <hr class="divider">
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
-                    <h3>חסימת תאריכים ביומן</h3>
-                    <p style="margin-top:0; font-size:13.5px; color:var(--ink-secondary);">לחצי על יום בלוח כדי לחסום אותו או לבטל את החסימה.</p>
+                    <h3>חסימת ימים בלוח השנה 🚫</h3>
+                    <p style="margin-top:0; font-size:14px; color:#666;">לחצי על כל יום בלוח כדי לחסום אותו באדום עם ✕ או לשחרר חסימה:</p>
                     <div class="calendar-header">
-                        <button type="button" class="btn btn-outline" onclick="changeAdminMonth(-1)">חודש קודם</button>
-                        <h3 id="adminCalendarMonthYear" style="margin:0; font-size: 1em;"></h3>
-                        <button type="button" class="btn btn-outline" onclick="changeAdminMonth(1)">חודש הבא</button>
+                        <button type="button" class="btn" onclick="changeAdminMonth(-1)">&#10095; קודם</button>
+                        <h3 id="adminCalendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
+                        <button type="button" class="btn" onclick="changeAdminMonth(1)">הבא &#10094;</button>
                     </div>
                     <div class="calendar-grid" id="adminBlockedCalendarGrid"></div>
 
-                    <hr class="divider">
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
                     <h3>הוספת טיפול חדש</h3>
                     <div class="form-group">
-                        <label for="newServiceName">שם הטיפול</label>
-                        <input type="text" id="newServiceName" placeholder="לדוגמה: טיפול פנים זוהר">
+                        <label for="newServiceName">שם הטיפול:</label>
+                        <input type="text" id="newServiceName" placeholder="שם הטיפול">
                     </div>
                     <div class="form-group">
-                        <label for="newServicePrice">מחיר (₪)</label>
-                        <input type="number" id="newServicePrice" placeholder="350">
+                        <label for="newServicePrice">מחיר (₪):</label>
+                        <input type="number" id="newServicePrice" placeholder="מחיר (₪)">
                     </div>
                     <div class="form-group">
-                        <label for="newServiceDuration">משך הטיפול בדקות</label>
-                        <input type="number" id="newServiceDuration" placeholder="60" value="60">
+                        <label for="newServiceDuration">משך הטיפול בדקות:</label>
+                        <input type="number" id="newServiceDuration" placeholder="משך הטיפול בדקות (לדוגמה: 60)" value="60">
                     </div>
                     <div class="form-group">
-                        <label for="newServiceDesc">תיאור הטיפול</label>
-                        <textarea id="newServiceDesc" rows="3" placeholder="פירוט הטיפול והיתרונות"></textarea>
+                        <label for="newServiceDesc">תיאור הטיפול:</label>
+                        <textarea id="newServiceDesc" rows="3" placeholder="תיאור מפורט של הטיפול"></textarea>
                     </div>
-                    <button type="button" class="btn btn-gold" style="width: 100%;" onclick="addService()">הוספת טיפול לקליניקה</button>
+                    <button type="button" class="btn" style="width: 100%;" onclick="addService()">שמור טיפול במערכת</button>
 
-                    <h3 style="margin-top: 28px;">טיפולים פעילים</h3>
+                    <h3 style="margin-top: 30px;">הטיפולים שקיימים</h3>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>טיפול</th><th>מחיר</th><th>משך</th><th>פעולה</th></tr></thead>
+                            <thead><tr><th>שם הטיפול</th><th>מחיר</th><th>משך (דקות)</th><th>פעולה</th></tr></thead>
                             <tbody id="adminServicesTable"></tbody>
                         </table>
                     </div>
 
-                    <hr class="divider">
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
 
-                    <h3>תורים מוזמנים</h3>
+                    <h3>תורים שהוזמנו ביומן</h3>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>לקוחה</th><th>טלפון</th><th>טיפול</th><th>מועד</th><th>פעולה</th></tr></thead>
+                            <thead><tr><th>שם הלקוחה</th><th>טלפון</th><th>טיפול</th><th>תאריך ושעה</th><th>פעולה</th></tr></thead>
                             <tbody id="adminBookingsTable"></tbody>
                         </table>
                     </div>
@@ -808,17 +701,14 @@
 
     <div class="container" id="servicePageView">
         <div class="card">
-            <button type="button" class="btn btn-outline" onclick="closeServicePage()" style="margin-bottom: 20px; min-height: 38px; padding: 7px 14px; font-size: 13.5px;">חזרה לטיפולים</button>
+            <button type="button" class="btn btn-outline" onclick="closeServicePage()" style="margin-bottom: 20px;">&#10095; חזרה לטיפולים</button>
             <div class="service-page-header">
-                <p class="section-kicker">פרטי טיפול</p>
-                <h2 id="spTitle" style="font-size: 1.7em; margin:0 0 6px 0;"></h2>
-                <div style="display:flex; gap:16px; flex-wrap:wrap; color:var(--ink-secondary); font-size:14.5px; font-weight:600;">
-                    <span id="spPrice"></span>
-                    <span id="spDuration"></span>
-                </div>
+                <h1 id="spTitle" style="color: var(--primary); margin:0; font-size: 1.8em;"></h1>
+                <h3 id="spPrice" style="color: #666; margin: 8px 0 4px 0;"></h3>
+                <p id="spDuration" style="font-weight: bold; color: var(--primary-dark); margin: 0;"></p>
             </div>
-            <div style="font-size: 15px; line-height: 1.75; margin-bottom: 24px; white-space: pre-wrap; color: var(--ink-secondary);" id="spDesc"></div>
-            <button type="button" class="btn btn-gold" style="width: 100%;" onclick="bookFromServicePage()">קביעת תור לטיפול זה</button>
+            <div style="font-size: 1.05em; line-height: 1.7; margin-bottom: 25px; white-space: pre-wrap;" id="spDesc"></div>
+            <button type="button" class="btn" style="width: 100%; font-size: 1.15em;" onclick="bookFromServicePage()">קבעי תור לטיפול זה</button>
         </div>
     </div>
 
@@ -884,19 +774,21 @@
             document.getElementById('mainAppView').style.display = 'block';
 
             document.getElementById('tabContentServices').style.display = (tabName === 'services') ? 'block' : 'none';
+            document.getElementById('tabContentBooking').style.display = (tabName === 'booking') ? 'block' : 'none';
+            document.getElementById('tabContentAbout').style.display = (tabName === 'about') ? 'block' : 'none';
             document.getElementById('tabContentCancel').style.display = (tabName === 'cancel') ? 'block' : 'none';
             document.getElementById('tabContentAdmin').style.display = (tabName === 'admin') ? 'block' : 'none';
 
-            const tabs = {
-                services: document.getElementById('tab-services'),
-                cancel: document.getElementById('tab-cancel'),
-                admin: document.getElementById('tab-admin')
+            const navMap = {
+                services: document.getElementById('nav-services'),
+                booking: document.getElementById('nav-booking'),
+                about: document.getElementById('nav-about'),
+                cancel: document.getElementById('nav-cancel'),
+                admin: document.getElementById('nav-admin')
             };
 
-            Object.entries(tabs).forEach(([key, el]) => {
-                const active = key === tabName;
-                el.classList.toggle('is-active', active);
-                el.setAttribute('aria-selected', active ? 'true' : 'false');
+            Object.entries(navMap).forEach(([key, el]) => {
+                el.classList.toggle('active', key === tabName);
             });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -978,11 +870,13 @@
         }
 
         function initClientView() {
+            const aboutEl = document.getElementById('aboutDisplayText');
             if (sagaAbout.trim() !== "") {
-                document.getElementById('aboutCard').style.display = 'block';
-                document.getElementById('aboutDisplayText').innerText = sagaAbout;
+                aboutEl.innerText = sagaAbout;
+                aboutEl.style.color = 'var(--ink)';
             } else {
-                document.getElementById('aboutCard').style.display = 'none';
+                aboutEl.innerText = 'טרם הוזן מידע במדור זה.';
+                aboutEl.style.color = 'var(--ink-muted)';
             }
 
             const grid = document.getElementById('clientServicesGrid');
@@ -991,24 +885,24 @@
             const prevSelected = select.value;
 
             grid.innerHTML = '';
-            select.innerHTML = '<option value="">בחרי טיפול מהרשימה</option>';
+            select.innerHTML = '<option value="">-- בחרי טיפול --</option>';
 
             if (sagaServices.length === 0) {
                 msg.style.display = 'block';
             } else {
                 msg.style.display = 'none';
                 sagaServices.forEach(s => {
-                    const durationText = s.duration ? ` · ${s.duration} דק׳` : '';
+                    const durationText = s.duration ? ` • ${s.duration} דקות` : '';
                     grid.innerHTML += `
                         <div class="service-card">
                             <div>
-                                <h3 class="service-title">${s.name}</h3>
-                                <p class="service-meta">₪${s.price}${durationText}</p>
+                                <h3 style="margin:0 0 8px 0;">${s.name}</h3>
+                                <p style="font-weight:bold; color:var(--primary-dark); margin:0 0 12px 0;">₪${s.price}${durationText}</p>
                             </div>
-                            <button type="button" class="btn btn-outline" onclick="openServicePage('${s.id}')">פרטים וקביעת תור</button>
+                            <button type="button" class="btn btn-outline" onclick="openServicePage('${s.id}')">לפרטים נוספים</button>
                         </div>
                     `;
-                    select.innerHTML += `<option value="${s.id}">${s.name} — ₪${s.price}${durationText}</option>`;
+                    select.innerHTML += `<option value="${s.id}">${s.name} (₪${s.price}${durationText})</option>`;
                 });
             }
 
@@ -1039,7 +933,7 @@
             );
 
             if (matches.length === 0) {
-                container.innerHTML = '<p style="color:var(--ink-muted); margin:8px 0 0;">לא נמצאו תורים פעילים התואמים לפרטים שהוזנו.</p>';
+                container.innerHTML = '<p style="color:#666;">לא נמצאו תורים פעילים המתאימים לפרטים שהזנת.</p>';
                 return;
             }
 
@@ -1047,21 +941,21 @@
                 container.innerHTML += `
                     <div class="cancel-item">
                         <div>
-                            <strong style="font-size:1em; color:var(--ink-primary);">${b.serviceName}</strong><br>
-                            <span style="font-size:14px; color:var(--ink-secondary);">תאריך: ${b.date} · שעה: ${b.time}</span><br>
-                            <small style="color:var(--ink-muted);">שם: ${b.name} (${b.phone})</small>
+                            <strong style="font-size:1.05em;">${b.serviceName}</strong><br>
+                            <span>📅 תאריך: ${b.date} בשעה ${b.time}</span><br>
+                            <small style="color:#555;">על שם: ${b.name} (${b.phone})</small>
                         </div>
-                        <button type="button" class="btn btn-danger" onclick="cancelClientBooking('${b.id}')">ביטול תור</button>
+                        <button type="button" class="btn btn-danger" onclick="cancelClientBooking('${b.id}')">בטלי תור זה</button>
                     </div>
                 `;
             });
         }
 
         async function cancelClientBooking(id) {
-            if (confirm('האם לבטל את התור?')) {
+            if (confirm('האם את בטוחה שברצונך לבטל את התור?')) {
                 try {
                     await deleteDoc(doc(db, "saga_bookings", id));
-                    alert('התור בוטל בהצלחה.');
+                    alert('התור בוטל בהצלחה!');
                     searchClientBookings();
                     if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
                 } catch (err) {
@@ -1081,7 +975,7 @@
 
             document.getElementById('spTitle').innerText = service.name;
             document.getElementById('spPrice').innerText = `מחיר: ₪${service.price}`;
-            document.getElementById('spDuration').innerText = service.duration ? `משך טיפול: ${service.duration} דקות` : '';
+            document.getElementById('spDuration').innerText = service.duration ? `משך הטיפול: ${service.duration} דקות` : '';
             document.getElementById('spDesc').innerText = service.desc || 'לא הוזן תיאור לטיפול זה.';
         }
 
@@ -1095,11 +989,9 @@
             const serviceIdToSelect = activeServiceForPage;
             closeServicePage();
             activeServiceForPage = null;
+            switchTopTab('booking');
             document.getElementById('serviceSelect').value = serviceIdToSelect;
             onServiceChange();
-            setTimeout(() => {
-                document.getElementById('bookingSection').scrollIntoView({ behavior: 'smooth' });
-            }, 100);
         }
 
         function onServiceChange() {
@@ -1130,7 +1022,7 @@
             const month = currentCalendarDate.getMonth();
             document.getElementById('calendarMonthYear').innerText = `${monthNames[month]} ${year}`;
 
-            const dayLetters = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
+            const dayLetters = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
             dayLetters.forEach(d => grid.innerHTML += `<div class="day-name">${d}</div>`);
 
             const firstDay = new Date(year, month, 1).getDay();
@@ -1211,7 +1103,7 @@
             }
 
             if (!slotsFound) {
-                container.innerHTML = '<p style="grid-column: 1 / -1; color:var(--ink-muted); margin:4px 0;">אין שעות פנויות בתאריך זה.</p>';
+                container.innerHTML = '<p style="grid-column: 1 / -1; color:#777;">אין שעות פנויות בתאריך זה.</p>';
             }
         }
 
@@ -1247,7 +1139,7 @@
             }
 
             if (sagaBookings.some(b => b.date === selectedDateStr && b.time === selectedTimeStr)) {
-                alert('השעה שבחרת נתפסה הרגע. נא לבחור שעה אחרת.');
+                alert('מצטערים, השעה שבחרת נתפסה הרגע. נא לבחור שעה אחרת.');
                 return;
             }
 
@@ -1260,7 +1152,7 @@
                     time: selectedTimeStr,
                     createdAt: Date.now()
                 });
-                alert(`התור נקבע בהצלחה.\n\nתאריך: ${selectedDateStr}\nשעה: ${selectedTimeStr}`);
+                alert(`התור נקבע בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
                 document.getElementById('clientName').value = '';
                 document.getElementById('clientPhone').value = '';
                 document.getElementById('serviceSelect').value = '';
@@ -1278,7 +1170,7 @@
                 document.getElementById('adminLoginCard').style.display = 'none';
                 initAdminPanel();
             } else {
-                alert('קוד שגוי.');
+                alert('קוד שגוי!');
             }
         }
 
@@ -1290,8 +1182,8 @@
                 scheduleContainer.innerHTML += `
                     <div class="schedule-row">
                         <label><input type="checkbox" id="sch_active_${i}" ${c.active ? 'checked' : ''}> יום ${dayNamesHeb[i]}</label>
-                        <div><small style="color:var(--ink-muted);">התחלה </small><input type="time" id="sch_start_${i}" value="${c.start}" aria-label="שעת התחלה יום ${dayNamesHeb[i]}"></div>
-                        <div><small style="color:var(--ink-muted);">סיום </small><input type="time" id="sch_end_${i}" value="${c.end}" aria-label="שעת סיום יום ${dayNamesHeb[i]}"></div>
+                        <div><small>מ-</small><input type="time" id="sch_start_${i}" value="${c.start}" aria-label="שעת התחלה יום ${dayNamesHeb[i]}"></div>
+                        <div><small>עד-</small><input type="time" id="sch_end_${i}" value="${c.end}" aria-label="שעת סיום יום ${dayNamesHeb[i]}"></div>
                     </div>
                 `;
             }
@@ -1317,7 +1209,7 @@
             const month = adminCalendarDate.getMonth();
             document.getElementById('adminCalendarMonthYear').innerText = `${monthNames[month]} ${year}`;
 
-            const dayLetters = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
+            const dayLetters = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
             dayLetters.forEach(d => grid.innerHTML += `<div class="day-name">${d}</div>`);
 
             const firstDay = new Date(year, month, 1).getDay();
@@ -1331,7 +1223,7 @@
 
                 const dayEl = document.createElement('div');
                 dayEl.className = `day-cell ${isBlocked ? 'admin-blocked' : ''}`;
-                dayEl.innerText = isBlocked ? `${day} ×` : `${day}`;
+                dayEl.innerHTML = isBlocked ? `${day} ✕` : `${day}`;
                 dayEl.onclick = () => toggleAdminBlockedDate(dateStr);
                 grid.appendChild(dayEl);
             }
@@ -1356,7 +1248,7 @@
             const newAbout = document.getElementById('adminAboutText').value;
             try {
                 await setDoc(clinicSettingsRef, { about: newAbout }, { merge: true });
-                alert('התוכן נשמר.');
+                alert('המידע עלייך נשמר וסונכרן!');
             } catch (err) {
                 alert('שגיאה בשמירת המידע: ' + err.message);
             }
@@ -1373,7 +1265,7 @@
             }
             try {
                 await setDoc(clinicSettingsRef, { schedule: newSchedule }, { merge: true });
-                alert('שעות הפעילות נשמרו.');
+                alert('שעות הפעילות עודכנו וסונכרנו!');
             } catch (err) {
                 alert('שגיאה בשמירת שעות הפעילות: ' + err.message);
             }
@@ -1401,7 +1293,7 @@
                 document.getElementById('newServiceDuration').value = '60';
                 document.getElementById('newServiceDesc').value = '';
 
-                alert('הטיפול נוסף.');
+                alert('הטיפול התווסף למערכת וסונכרן!');
             } catch (err) {
                 alert('שגיאה בהוספת טיפול: ' + err.message);
             }
@@ -1427,13 +1319,13 @@
             const st = document.getElementById('adminServicesTable');
             st.innerHTML = '';
             sagaServices.forEach(s => {
-                st.innerHTML += `<tr><td>${s.name}</td><td>₪${s.price}</td><td>${s.duration || 60} דק׳</td><td><button type="button" class="btn btn-danger" style="min-height:36px; padding:6px 12px; font-size:13px;" onclick="deleteService('${s.id}')">מחיקה</button></td></tr>`;
+                st.innerHTML += `<tr><td>${s.name}</td><td>₪${s.price}</td><td>${s.duration || 60} דק'</td><td><button type="button" class="btn btn-danger" onclick="deleteService('${s.id}')">מחיקה</button></td></tr>`;
             });
 
             const bt = document.getElementById('adminBookingsTable');
             bt.innerHTML = '';
             sagaBookings.forEach(b => {
-                bt.innerHTML += `<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.serviceName}</td><td>${b.date} · ${b.time}</td><td><button type="button" class="btn btn-danger" style="min-height:36px; padding:6px 12px; font-size:13px;" onclick="deleteBooking('${b.id}')">ביטול</button></td></tr>`;
+                bt.innerHTML += `<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.serviceName}</td><td>${b.date} בשעה ${b.time}</td><td><button type="button" class="btn btn-danger" onclick="deleteBooking('${b.id}')">ביטול תור</button></td></tr>`;
             });
         }
 
