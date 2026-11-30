@@ -1,83 +1,1354 @@
-<!-- SAGA luxury theme: paste this whole block right before </head>, AFTER the existing </style>. No other change needed. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--primary:#b8975a;--primary-dark:#8f7236;--bg-page:#fffdf9;--bg-card:#ffffff;--bg-soft:#f8f4ec;--ink:#26231f;--ink-muted:#6b655b;--border:#ebe4d6}
-body{font-family:'Assistant',-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.75;background:var(--bg-page)}
-h1,h2,h3,.brand-name{font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:500}
-h2{font-size:1.9em;color:var(--ink);margin-bottom:1.4rem}
-h2::after{content:"";display:block;width:36px;height:1px;background:var(--primary);margin-top:.7rem}
-h3{color:var(--ink)}
-:focus-visible{outline:2px solid var(--primary-dark);outline-offset:2px}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAGA - קליניקת בוטיק לקוסמטיקה</title>
+    <meta name="apple-mobile-web-app-title" content="SAGA">
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
+    <script>
+        (function() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 180;
+            canvas.height = 180;
+            const ctx = canvas.getContext('2d');
 
-.top-header{background:rgba(255,253,249,.96);border-bottom:1px solid var(--border)}
-.header-inner{padding:18px 24px}
-.brand-emblem{width:42px;height:42px;background:transparent;border:1px solid var(--primary);color:var(--primary-dark);font-weight:500}
-.brand-name{font-size:1.5em;letter-spacing:.28em;color:var(--ink)}
-.brand-sub{font-size:12px;color:var(--ink-muted)}
-.header-nav{gap:28px}
-.nav-link-btn{font-size:15px;font-weight:400;color:var(--ink-muted)}
-.nav-link-btn:hover,.nav-link-btn.active{color:var(--ink)}
-.nav-link-btn.active{font-weight:600}
-.nav-link-btn.active::after{height:1px;bottom:-4px}
+            ctx.fillStyle = '#fbf9f5';
+            ctx.fillRect(0, 0, 180, 180);
 
-.container{max-width:960px;margin:40px auto}
-.card{border-radius:2px;padding:36px;box-shadow:none;margin-bottom:28px}
+            ctx.strokeStyle = '#c5a059';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(16, 16, 148, 148);
 
-.btn{background:var(--ink);color:#fff;border-radius:2px;min-height:48px;padding:12px 26px;font-size:15px;font-weight:600}
-.btn:hover{background:var(--primary-dark)}
-.btn-outline{background:transparent;border:1px solid var(--primary);color:var(--primary-dark)}
-.btn-outline:hover{background:var(--primary-dark);color:#fff}
-.btn-danger{background:#a94442}
-.btn-danger:hover{background:#8e3532}
-.calendar-header .btn{background:transparent;color:var(--ink);border:1px solid var(--border)}
-.calendar-header .btn:hover{background:var(--bg-soft)}
+            ctx.fillStyle = '#c5a059';
+            ctx.font = 'bold 38px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('SAGA', 90, 84);
 
-label{font-weight:600}
-input,select,textarea{border-radius:2px}
+            ctx.fillStyle = '#8b6d37';
+            ctx.font = '11px sans-serif';
+            ctx.fillText('BOUTIQUE CLINIC', 90, 118);
 
-.services-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
-.service-card{background:var(--bg-card);border-radius:2px;padding:30px 22px;transition:border-color .2s}
-.service-card:hover{border-color:var(--primary)}
-.service-card h3{font-size:1.3em}
+            document.getElementById('appleTouchIcon').href = canvas.toDataURL('image/png');
+        })();
+    </script>
+    <style>
+        :root {
+            --primary: #c5a059;
+            --primary-dark: #9f7c3a;
+            --bg-page: #faf8f4;
+            --bg-card: #ffffff;
+            --bg-soft: #f5f1ea;
+            --ink: #2b2926;
+            --ink-muted: #6e6961;
+            --border: #e6e0d5;
+            --blocked-bg: #fde8e8;
+            --blocked-border: #e55353;
+            --blocked-text: #b91c1c;
+        }
 
-.day-name{background:transparent;color:var(--ink-muted)}
-.day-cell{border-radius:2px;border-color:transparent;background:transparent}
-.day-cell:hover:not(.disabled):not(.admin-blocked){background:var(--bg-soft);color:var(--ink);border-color:var(--primary)}
-.day-cell.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
-.day-cell.disabled{background:transparent;border-color:transparent;color:#cfc8ba}
-.day-cell.admin-blocked{border-radius:2px}
-.time-slot{border:1px solid var(--border);border-radius:2px;color:var(--ink)}
-.time-slot:hover{border-color:var(--primary)}
-.time-slot.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cancel-item{border-radius:2px}
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-.whatsapp-float{background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:2px;box-shadow:0 6px 24px rgba(38,35,31,.12);font-size:14px;font-weight:600;padding:12px 16px}
-.whatsapp-float:hover{background:#fff;transform:none;border-color:var(--primary)}
-.whatsapp-float svg{fill:#25d366}
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0 0 85px 0;
+            background-color: var(--bg-page);
+            color: var(--ink);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
 
-.saga-hero{padding:8px 0 36px}
-.saga-hero-frame{border:1px solid var(--primary);outline:1px solid var(--border);outline-offset:6px;padding:72px 24px;text-align:center;background:#fff}
-.saga-hero h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.2;margin:0 0 18px;color:var(--ink)}
-.saga-hero p{max-width:30em;margin:0 auto 32px;color:var(--ink-muted);font-size:1.1rem}
-.saga-hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+        /* Header with clean top navigation links like the reference */
+        .top-header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 800;
+        }
 
-@media(max-width:650px){
-  .card{padding:22px}
-  .container{margin:24px auto}
-  .saga-hero-frame{padding:48px 18px}
-  .saga-hero-actions .btn{width:100%}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  var t=document.getElementById('tabContentServices');
-  if(!t)return;
-  var h=document.createElement('section');
-  h.className='saga-hero';
-  h.innerHTML='<div class="saga-hero-frame"><h1>טיפוח שקט ומדויק</h1><p>קליניקת בוטיק לקוסמטיקה. בחרי טיפול, תאריך ושעה, והתור שלך נקבע.</p><div class="saga-hero-actions"><button type="button" class="btn" onclick="switchTopTab(\'booking\')">קביעת תור</button><button type="button" class="btn btn-outline" onclick="document.getElementById(\'clientServicesGrid\').scrollIntoView({behavior:\'smooth\'})">לטיפולים</button></div></div>';
-  t.insertBefore(h,t.firstChild);
-});
-</script>
+        .header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .brand-logo-circle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-emblem {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--primary);
+            background-color: var(--bg-soft);
+            color: var(--primary-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 1.35em;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--primary-dark);
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            line-height: 1.2;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .nav-link-btn {
+            appearance: none;
+            background: transparent;
+            border: none;
+            padding: 6px 2px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-link-btn.active {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .nav-link-btn.active::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            left: 0;
+            bottom: -2px;
+            height: 2px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 22px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+            border: 1px solid var(--border);
+        }
+
+        h2, h3 {
+            color: var(--primary-dark);
+            margin-top: 0;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 12px 18px;
+            min-height: 46px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15.5px;
+            font-weight: bold;
+            transition: transform 0.1s, background-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active { transform: scale(0.97); }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-danger { background-color: #d9534f; }
+        .btn-danger:hover { background-color: #c9302c; }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary-dark);
+        }
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 14.5px; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            min-height: 46px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            background-color: var(--bg-card);
+            color: var(--ink);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 15px;
+        }
+
+        .service-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            background: var(--bg-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #servicePageView { display: none; }
+        .service-page-header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+        .calendar-header .btn {
+            padding: 8px 14px;
+            min-height: 40px;
+            font-size: 14px;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+        .day-name {
+            font-weight: bold;
+            background: var(--bg-soft);
+            padding: 8px 0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .day-cell {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--bg-card);
+            transition: 0.15s;
+            font-size: 15px;
+            user-select: none;
+        }
+        .day-cell:hover:not(.disabled):not(.admin-blocked) {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .day-cell.selected {
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-weight: bold;
+            border-color: var(--primary-dark);
+        }
+        .day-cell.disabled {
+            background: #f6f5f2;
+            color: #c5c0b7;
+            cursor: not-allowed;
+            border-color: #ece8e0;
+        }
+        .day-cell.admin-blocked {
+            background-color: var(--blocked-bg);
+            border: 1.5px solid var(--blocked-border);
+            color: var(--blocked-text);
+            font-weight: bold;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .time-slot {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            background: #fff;
+            font-weight: bold;
+            font-size: 15px;
+            user-select: none;
+        }
+        .time-slot.selected {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .cancel-search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+        }
+
+        .cancel-item {
+            border: 1px solid var(--border);
+            background: var(--bg-soft);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50px;
+            padding: 12px 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            z-index: 900;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            transform: scale(1.03);
+        }
+        .whatsapp-float svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+            flex-shrink: 0;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 480px;
+        }
+        .table-responsive table { margin-top: 0; }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: right;
+            font-size: 14px;
+        }
+        th { background-color: var(--bg-soft); }
+
+        .admin-login-box {
+            max-width: 340px;
+            margin: 15px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .schedule-row {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 12px;
+            background: var(--bg-soft);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .schedule-row label {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .schedule-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            min-height: auto;
+            margin: 0;
+        }
+
+        @media (max-width: 720px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: center;
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .brand-box {
+                align-items: center;
+                text-align: center;
+            }
+            .header-nav {
+                justify-content: center;
+                gap: 12px;
+            }
+            .nav-link-btn {
+                font-size: 13px;
+                padding: 4px 2px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container { padding: 0 12px; margin: 14px auto; }
+            .card { padding: 16px; border-radius: 12px; }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .cancel-search-grid { grid-template-columns: 1fr; }
+
+            .cancel-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .cancel-item .btn {
+                width: 100%;
+                margin-top: 8px;
+            }
+
+            .schedule-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .schedule-row label {
+                grid-column: 1 / -1;
+                padding-bottom: 4px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .calendar-grid { gap: 4px; }
+            .day-cell { min-height: 42px; font-size: 14px; }
+
+            .slots-grid { grid-template-columns: repeat(3, 1fr); }
+
+            .admin-login-box { flex-direction: column; }
+            .admin-login-box .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/972544918462?text=הי,%20אשמח%20לפרטים%20על%20הטיפולים%20של%20SAGA" class="whatsapp-float" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.6 66.4 14 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+        <span>דברי איתי בוואטסאפ</span>
+    </a>
+
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="brand-box" onclick="switchTopTab('services')">
+                <div class="brand-logo-circle">
+                    <span class="brand-emblem">S</span>
+                    <div class="brand-title-group">
+                        <span class="brand-name">SAGA</span>
+                        <span class="brand-sub">קליניקת בוטיק לקוסמטיקה וטיפוח</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="תפריט עליון">
+                <button type="button" class="nav-link-btn active" id="nav-services" onclick="switchTopTab('services')">הטיפולים שלי</button>
+                <button type="button" class="nav-link-btn" id="nav-booking" onclick="switchTopTab('booking')">קביעת תור</button>
+                <button type="button" class="nav-link-btn" id="nav-about" onclick="switchTopTab('about')">קצת עליי</button>
+                <button type="button" class="nav-link-btn" id="nav-cancel" onclick="switchTopTab('cancel')">ביטול תור</button>
+                <button type="button" class="nav-link-btn" id="nav-admin" onclick="switchTopTab('admin')">ניהול</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" id="mainAppView">
+
+        <div id="tabContentServices">
+            <div class="card">
+                <h2>הטיפולים שלנו</h2>
+                <div id="clientServicesGrid" class="services-grid"></div>
+                <p id="noServicesMsg" style="display:none; text-align:center; color:#777;">טרם נוספו טיפולים למערכת.</p>
+            </div>
+        </div>
+
+        <div id="tabContentBooking" style="display:none;">
+            <div class="card" id="bookingSection">
+                <h2>קביעת תור אונליין</h2>
+
+                <div class="form-group">
+                    <label for="serviceSelect">1. בחרי טיפול:</label>
+                    <select id="serviceSelect" onchange="onServiceChange()">
+                        <option value="">-- בחרי טיפול --</option>
+                    </select>
+                </div>
+
+                <div id="dateSection" style="display:none;" class="form-group">
+                    <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">2. בחרי תאריך:</span>
+                    <div class="calendar-header">
+                        <button type="button" class="btn" onclick="changeMonth(-1)">&#10095; קודם</button>
+                        <h3 id="calendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
+                        <button type="button" class="btn" onclick="changeMonth(1)">הבא &#10094;</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+
+                <div id="timeSection" style="display:none;" class="form-group">
+                    <span style="display:block; margin-bottom:6px; font-weight:bold; font-size:15px;">3. בחרי שעה פנויה:</span>
+                    <div class="slots-grid" id="slotsGrid"></div>
+                </div>
+
+                <div id="detailsSection" style="display:none; margin-top:20px;">
+                    <hr style="margin-bottom:15px; border:0; border-top:1px solid #e0e0e0;">
+                    <h3>4. פרטים אישיים לסיום ההזמנה</h3>
+                    <div class="form-group"><label for="clientName">שם מלא:</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
+                    <div class="form-group"><label for="clientPhone">מספר טלפון:</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
+
+                    <button type="button" class="btn" style="width:100%; font-size:1.1em; margin-top: 10px;" onclick="submitBooking()">אשרי וקבעי תור</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tabContentAbout" style="display:none;">
+            <div class="card">
+                <h2>קצת עליי</h2>
+                <p id="aboutDisplayText" style="white-space: pre-wrap; margin-bottom: 0; color: var(--ink-muted);">טרם הוזן מידע במדור זה.</p>
+            </div>
+        </div>
+
+        <div id="tabContentCancel" style="display:none;">
+            <div class="card">
+                <h2>ביטול תור קיים ❌</h2>
+                <p style="margin-top:0; font-size: 15px;">רוצה לבטל תור שנקבע? הזיני את השם ומספר הטלפון איתם נרשמת:</p>
+                <div class="cancel-search-grid">
+                    <input type="text" id="cancelSearchName" placeholder="שם מלא" aria-label="שם מלא לאיתור תור">
+                    <input type="tel" id="cancelSearchPhone" placeholder="מספר טלפון" aria-label="מספר טלפון לאיתור תור">
+                    <button type="button" class="btn btn-outline" onclick="searchClientBookings()">איתור תור</button>
+                </div>
+                <div id="cancelResultsContainer" style="margin-top: 15px;"></div>
+            </div>
+        </div>
+
+        <div id="tabContentAdmin" style="display:none;">
+            <div class="card" id="adminLoginCard" style="text-align: center;">
+                <p style="margin:0; color:#666; font-size: 14px;">כניסת מנהל מערכת</p>
+                <div class="admin-login-box" id="loginBox">
+                    <input type="password" id="adminPass" placeholder="הכניסי קוד" aria-label="קוד מנהל מערכת">
+                    <button type="button" class="btn" onclick="loginAdmin()">כניסה</button>
+                </div>
+            </div>
+
+            <div id="adminPanel" style="display:none; text-align: right;">
+                <div class="card">
+                    <h2>פנאל ניהול SAGA ⚙️</h2>
+
+                    <h3>עריכת מדור "קצת עליי"</h3>
+                    <div class="form-group">
+                        <label for="adminAboutText">תיאור הקליניקה והניסיון:</label>
+                        <textarea id="adminAboutText" rows="4" placeholder="כתוב כאן על עצמך, הניסיון שלך והאווירה בקליניקה..."></textarea>
+                    </div>
+                    <button type="button" class="btn" style="width: 100%;" onclick="saveAbout()">שמירת קצת עליי</button>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>הגדרת ימים ושעות פעילות בשבוע</h3>
+                    <div id="scheduleConfigContainer"></div>
+                    <button type="button" class="btn" style="width: 100%; margin-top: 10px;" onclick="saveScheduleConfig()">שמירת שעות פעילות</button>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>חסימת ימים בלוח השנה 🚫</h3>
+                    <p style="margin-top:0; font-size:14px; color:#666;">לחצי על כל יום בלוח כדי לחסום אותו באדום עם ✕ או לשחרר חסימה:</p>
+                    <div class="calendar-header">
+                        <button type="button" class="btn" onclick="changeAdminMonth(-1)">&#10095; קודם</button>
+                        <h3 id="adminCalendarMonthYear" style="margin:0; font-size: 1.1em;"></h3>
+                        <button type="button" class="btn" onclick="changeAdminMonth(1)">הבא &#10094;</button>
+                    </div>
+                    <div class="calendar-grid" id="adminBlockedCalendarGrid"></div>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>הוספת טיפול חדש</h3>
+                    <div class="form-group">
+                        <label for="newServiceName">שם הטיפול:</label>
+                        <input type="text" id="newServiceName" placeholder="שם הטיפול">
+                    </div>
+                    <div class="form-group">
+                        <label for="newServicePrice">מחיר (₪):</label>
+                        <input type="number" id="newServicePrice" placeholder="מחיר (₪)">
+                    </div>
+                    <div class="form-group">
+                        <label for="newServiceDuration">משך הטיפול בדקות:</label>
+                        <input type="number" id="newServiceDuration" placeholder="משך הטיפול בדקות (לדוגמה: 60)" value="60">
+                    </div>
+                    <div class="form-group">
+                        <label for="newServiceDesc">תיאור הטיפול:</label>
+                        <textarea id="newServiceDesc" rows="3" placeholder="תיאור מפורט של הטיפול"></textarea>
+                    </div>
+                    <button type="button" class="btn" style="width: 100%;" onclick="addService()">שמור טיפול במערכת</button>
+
+                    <h3 style="margin-top: 30px;">הטיפולים שקיימים</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>שם הטיפול</th><th>מחיר</th><th>משך (דקות)</th><th>פעולה</th></tr></thead>
+                            <tbody id="adminServicesTable"></tbody>
+                        </table>
+                    </div>
+
+                    <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+
+                    <h3>תורים שהוזמנו ביומן</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>שם הלקוחה</th><th>טלפון</th><th>טיפול</th><th>תאריך ושעה</th><th>פעולה</th></tr></thead>
+                            <tbody id="adminBookingsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container" id="servicePageView">
+        <div class="card">
+            <button type="button" class="btn btn-outline" onclick="closeServicePage()" style="margin-bottom: 20px;">&#10095; חזרה לטיפולים</button>
+            <div class="service-page-header">
+                <h1 id="spTitle" style="color: var(--primary); margin:0; font-size: 1.8em;"></h1>
+                <h3 id="spPrice" style="color: #666; margin: 8px 0 4px 0;"></h3>
+                <p id="spDuration" style="font-weight: bold; color: var(--primary-dark); margin: 0;"></p>
+            </div>
+            <div style="font-size: 1.05em; line-height: 1.7; margin-bottom: 25px; white-space: pre-wrap;" id="spDesc"></div>
+            <button type="button" class="btn" style="width: 100%; font-size: 1.15em;" onclick="bookFromServicePage()">קבעי תור לטיפול זה</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            collection,
+            addDoc,
+            deleteDoc,
+            onSnapshot,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD72mThRTk5oZuc2nfmbmt6qMibP1M1j9E",
+            authDomain: "saga-clinic.firebaseapp.com",
+            projectId: "saga-clinic",
+            storageBucket: "saga-clinic.firebasestorage.app",
+            messagingSenderId: "763347024455",
+            appId: "1:763347024455:web:70f7ff578f5c3443eecf62"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const clinicSettingsRef = doc(db, "saga_data", "settings");
+        const servicesColRef = collection(db, "saga_services");
+        const bookingsColRef = collection(db, "saga_bookings");
+
+        const defaultSchedule = {
+            0: { active: true, start: "09:00", end: "17:00" },
+            1: { active: true, start: "09:00", end: "17:00" },
+            2: { active: true, start: "09:00", end: "17:00" },
+            3: { active: true, start: "09:00", end: "17:00" },
+            4: { active: true, start: "09:00", end: "17:00" },
+            5: { active: false, start: "09:00", end: "13:00" },
+            6: { active: false, start: "09:00", end: "13:00" }
+        };
+
+        const dayNamesHeb = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+        const monthNames = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+
+        let sagaSchedule = { ...defaultSchedule };
+        let sagaServices = [];
+        let sagaBookings = [];
+        let sagaAbout = "";
+        let sagaBlockedDates = [];
+
+        let currentCalendarDate = new Date();
+        let adminCalendarDate = new Date();
+        let selectedDateStr = null;
+        let selectedTimeStr = null;
+        let activeServiceForPage = null;
+        let isAdminLoggedIn = false;
+        let shownFirebaseAlert = false;
+
+        function switchTopTab(tabName) {
+            document.getElementById('servicePageView').style.display = 'none';
+            document.getElementById('mainAppView').style.display = 'block';
+
+            document.getElementById('tabContentServices').style.display = (tabName === 'services') ? 'block' : 'none';
+            document.getElementById('tabContentBooking').style.display = (tabName === 'booking') ? 'block' : 'none';
+            document.getElementById('tabContentAbout').style.display = (tabName === 'about') ? 'block' : 'none';
+            document.getElementById('tabContentCancel').style.display = (tabName === 'cancel') ? 'block' : 'none';
+            document.getElementById('tabContentAdmin').style.display = (tabName === 'admin') ? 'block' : 'none';
+
+            const navMap = {
+                services: document.getElementById('nav-services'),
+                booking: document.getElementById('nav-booking'),
+                about: document.getElementById('nav-about'),
+                cancel: document.getElementById('nav-cancel'),
+                admin: document.getElementById('nav-admin')
+            };
+
+            Object.entries(navMap).forEach(([key, el]) => {
+                el.classList.toggle('active', key === tabName);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleFirestoreError(err) {
+            console.error("Firestore error:", err);
+            if (!shownFirebaseAlert) {
+                shownFirebaseAlert = true;
+                alert("שגיאת חיבור ל-Firestore:\n" + err.code + "\n" + err.message);
+            }
+        }
+
+        function isValidPhone(rawPhone) {
+            const trimmed = rawPhone.trim();
+            if (!/^[0-9+\-\s()]+$/.test(trimmed)) return false;
+
+            let digits = trimmed.replace(/\D/g, '');
+            if (digits.startsWith('972')) {
+                digits = '0' + digits.slice(3);
+            }
+
+            const mobileRegex = /^05[0-9]\d{7}$/;
+            const landlineAreaRegex = /^0[23489]\d{7}$/;
+            const landline07Regex = /^07[2-9]\d{7}$/;
+
+            return mobileRegex.test(digits) || landlineAreaRegex.test(digits) || landline07Regex.test(digits);
+        }
+
+        function startRealtimeListeners() {
+            onSnapshot(clinicSettingsRef, async (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    sagaSchedule = data.schedule ? { ...defaultSchedule, ...data.schedule } : { ...defaultSchedule };
+                    sagaAbout = data.about || "";
+                    sagaBlockedDates = Array.isArray(data.blockedDates) ? data.blockedDates : [];
+                } else {
+                    try {
+                        await setDoc(clinicSettingsRef, {
+                            schedule: defaultSchedule,
+                            about: "",
+                            blockedDates: []
+                        }, { merge: true });
+                    } catch (e) {
+                        handleFirestoreError(e);
+                    }
+                }
+
+                initClientView();
+                if (isAdminLoggedIn) {
+                    document.getElementById('adminAboutText').value = sagaAbout;
+                    renderScheduleConfigInputs();
+                    renderAdminBlockedCalendar();
+                }
+                if (document.getElementById('dateSection').style.display === 'block') {
+                    renderCalendar();
+                }
+            }, handleFirestoreError);
+
+            onSnapshot(query(servicesColRef, orderBy("createdAt", "asc")), (snapshot) => {
+                sagaServices = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                initClientView();
+                if (isAdminLoggedIn) {
+                    renderAdminTables();
+                }
+            }, handleFirestoreError);
+
+            onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
+                sagaBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (isAdminLoggedIn) {
+                    renderAdminTables();
+                }
+                if (document.getElementById('timeSection').style.display === 'block' && selectedDateStr) {
+                    const [y, m, day] = selectedDateStr.split('-').map(Number);
+                    const dow = new Date(y, m - 1, day).getDay();
+                    renderTimeSlots(dow);
+                }
+            }, handleFirestoreError);
+        }
+
+        function initClientView() {
+            const aboutEl = document.getElementById('aboutDisplayText');
+            if (sagaAbout.trim() !== "") {
+                aboutEl.innerText = sagaAbout;
+                aboutEl.style.color = 'var(--ink)';
+            } else {
+                aboutEl.innerText = 'טרם הוזן מידע במדור זה.';
+                aboutEl.style.color = 'var(--ink-muted)';
+            }
+
+            const grid = document.getElementById('clientServicesGrid');
+            const msg = document.getElementById('noServicesMsg');
+            const select = document.getElementById('serviceSelect');
+            const prevSelected = select.value;
+
+            grid.innerHTML = '';
+            select.innerHTML = '<option value="">-- בחרי טיפול --</option>';
+
+            if (sagaServices.length === 0) {
+                msg.style.display = 'block';
+            } else {
+                msg.style.display = 'none';
+                sagaServices.forEach(s => {
+                    const durationText = s.duration ? ` • ${s.duration} דקות` : '';
+                    grid.innerHTML += `
+                        <div class="service-card">
+                            <div>
+                                <h3 style="margin:0 0 8px 0;">${s.name}</h3>
+                                <p style="font-weight:bold; color:var(--primary-dark); margin:0 0 12px 0;">₪${s.price}${durationText}</p>
+                            </div>
+                            <button type="button" class="btn btn-outline" onclick="openServicePage('${s.id}')">לפרטים נוספים</button>
+                        </div>
+                    `;
+                    select.innerHTML += `<option value="${s.id}">${s.name} (₪${s.price}${durationText})</option>`;
+                });
+            }
+
+            if (prevSelected && sagaServices.some(s => String(s.id) === String(prevSelected))) {
+                select.value = prevSelected;
+            }
+        }
+
+        function searchClientBookings() {
+            const name = document.getElementById('cancelSearchName').value.trim();
+            const phone = document.getElementById('cancelSearchPhone').value.trim();
+            const container = document.getElementById('cancelResultsContainer');
+            container.innerHTML = '';
+
+            if (!phone) {
+                alert('נא להזין מספר טלפון לחיפוש התור');
+                return;
+            }
+
+            if (!isValidPhone(phone)) {
+                alert('מספר הטלפון שהוזן אינו תקין. נא להזין מספר טלפון חוקי (לדוגמה: 050-1234567).');
+                return;
+            }
+
+            const cleanPhoneDigits = phone.replace(/\D/g, '');
+            const matches = sagaBookings.filter(b =>
+                b.phone.replace(/\D/g, '').includes(cleanPhoneDigits) && (name === '' || b.name.includes(name))
+            );
+
+            if (matches.length === 0) {
+                container.innerHTML = '<p style="color:#666;">לא נמצאו תורים פעילים המתאימים לפרטים שהזנת.</p>';
+                return;
+            }
+
+            matches.forEach(b => {
+                container.innerHTML += `
+                    <div class="cancel-item">
+                        <div>
+                            <strong style="font-size:1.05em;">${b.serviceName}</strong><br>
+                            <span>📅 תאריך: ${b.date} בשעה ${b.time}</span><br>
+                            <small style="color:#555;">על שם: ${b.name} (${b.phone})</small>
+                        </div>
+                        <button type="button" class="btn btn-danger" onclick="cancelClientBooking('${b.id}')">בטלי תור זה</button>
+                    </div>
+                `;
+            });
+        }
+
+        async function cancelClientBooking(id) {
+            if (confirm('האם את בטוחה שברצונך לבטל את התור?')) {
+                try {
+                    await deleteDoc(doc(db, "saga_bookings", id));
+                    alert('התור בוטל בהצלחה!');
+                    searchClientBookings();
+                    if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
+                } catch (err) {
+                    alert('שגיאה בביטול התור: ' + err.message);
+                }
+            }
+        }
+
+        function openServicePage(id) {
+            const service = sagaServices.find(s => String(s.id) === String(id));
+            if (!service) return;
+            activeServiceForPage = service.id;
+
+            document.getElementById('mainAppView').style.display = 'none';
+            document.getElementById('servicePageView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('spTitle').innerText = service.name;
+            document.getElementById('spPrice').innerText = `מחיר: ₪${service.price}`;
+            document.getElementById('spDuration').innerText = service.duration ? `משך הטיפול: ${service.duration} דקות` : '';
+            document.getElementById('spDesc').innerText = service.desc || 'לא הוזן תיאור לטיפול זה.';
+        }
+
+        function closeServicePage() {
+            document.getElementById('servicePageView').style.display = 'none';
+            document.getElementById('mainAppView').style.display = 'block';
+            switchTopTab('services');
+        }
+
+        function bookFromServicePage() {
+            const serviceIdToSelect = activeServiceForPage;
+            closeServicePage();
+            activeServiceForPage = null;
+            switchTopTab('booking');
+            document.getElementById('serviceSelect').value = serviceIdToSelect;
+            onServiceChange();
+        }
+
+        function onServiceChange() {
+            const val = document.getElementById('serviceSelect').value;
+            selectedDateStr = null;
+            selectedTimeStr = null;
+            document.getElementById('timeSection').style.display = 'none';
+            document.getElementById('detailsSection').style.display = 'none';
+
+            if (val) {
+                document.getElementById('dateSection').style.display = 'block';
+                renderCalendar();
+            } else {
+                document.getElementById('dateSection').style.display = 'none';
+            }
+        }
+
+        function changeMonth(delta) {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            const year = currentCalendarDate.getFullYear();
+            const month = currentCalendarDate.getMonth();
+            document.getElementById('calendarMonthYear').innerText = `${monthNames[month]} ${year}`;
+
+            const dayLetters = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
+            dayLetters.forEach(d => grid.innerHTML += `<div class="day-name">${d}</div>`);
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div></div>`;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateObj = new Date(year, month, day);
+                const dayOfWeek = dateObj.getDay();
+
+                const isWorkingDay = sagaSchedule[dayOfWeek] && sagaSchedule[dayOfWeek].active;
+                const isPast = dateObj < today;
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isBlockedByAdmin = sagaBlockedDates.includes(dateStr);
+
+                const dayEl = document.createElement('div');
+                const isDisabled = !isWorkingDay || isPast || isBlockedByAdmin;
+                dayEl.className = `day-cell ${isDisabled ? 'disabled' : ''} ${selectedDateStr === dateStr && !isDisabled ? 'selected' : ''}`;
+                dayEl.innerText = day;
+
+                if (!isDisabled) {
+                    dayEl.onclick = () => selectDate(dateStr, dayOfWeek, dayEl);
+                }
+                grid.appendChild(dayEl);
+            }
+        }
+
+        function selectDate(dateStr, dayOfWeek, element) {
+            document.querySelectorAll('.day-cell').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedDateStr = dateStr;
+            selectedTimeStr = null;
+            document.getElementById('detailsSection').style.display = 'none';
+
+            const timeSec = document.getElementById('timeSection');
+            timeSec.style.display = 'block';
+            renderTimeSlots(dayOfWeek);
+            timeSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function renderTimeSlots(dayOfWeek) {
+            const container = document.getElementById('slotsGrid');
+            container.innerHTML = '';
+
+            const dayConfig = sagaSchedule[dayOfWeek];
+            if (!dayConfig || !dayConfig.active) return;
+
+            let startHour = parseInt(dayConfig.start.split(':')[0]);
+            let endHour = parseInt(dayConfig.end.split(':')[0]);
+
+            const now = new Date();
+            const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const isToday = (selectedDateStr === todayStr);
+
+            let slotsFound = false;
+            for (let h = startHour; h < endHour; h++) {
+                const timeStr = `${String(h).padStart(2, '0')}:00`;
+
+                let isPastSlot = false;
+                if (isToday && h <= now.getHours()) {
+                    isPastSlot = true;
+                }
+
+                const isTaken = sagaBookings.some(b => b.date === selectedDateStr && b.time === timeStr);
+
+                if (!isTaken && !isPastSlot) {
+                    const slot = document.createElement('div');
+                    slot.className = `time-slot ${selectedTimeStr === timeStr ? 'selected' : ''}`;
+                    slot.innerText = timeStr;
+                    slot.onclick = () => selectTime(timeStr, slot);
+                    container.appendChild(slot);
+                    slotsFound = true;
+                }
+            }
+
+            if (!slotsFound) {
+                container.innerHTML = '<p style="grid-column: 1 / -1; color:#777;">אין שעות פנויות בתאריך זה.</p>';
+            }
+        }
+
+        function selectTime(time, element) {
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTimeStr = time;
+            const detailsSec = document.getElementById('detailsSection');
+            detailsSec.style.display = 'block';
+            detailsSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function submitBooking() {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const serviceId = document.getElementById('serviceSelect').value;
+            const service = sagaServices.find(s => String(s.id) === String(serviceId));
+
+            if (!service || !selectedDateStr || !selectedTimeStr) {
+                alert('נא לבחור טיפול, תאריך ושעה.');
+                return;
+            }
+
+            if (!name || !phone) {
+                alert('נא למלא שם מלא ומספר טלפון.');
+                return;
+            }
+
+            if (!isValidPhone(phone)) {
+                alert('מספר הטלפון אינו תקין. נא להזין מספר טלפון ישראלי חוקי (לדוגמה: 050-1234567).');
+                document.getElementById('clientPhone').focus();
+                return;
+            }
+
+            if (sagaBookings.some(b => b.date === selectedDateStr && b.time === selectedTimeStr)) {
+                alert('מצטערים, השעה שבחרת נתפסה הרגע. נא לבחור שעה אחרת.');
+                return;
+            }
+
+            try {
+                await addDoc(bookingsColRef, {
+                    name,
+                    phone,
+                    serviceName: service.name,
+                    date: selectedDateStr,
+                    time: selectedTimeStr,
+                    createdAt: Date.now()
+                });
+                alert(`התור נקבע בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
+                document.getElementById('clientName').value = '';
+                document.getElementById('clientPhone').value = '';
+                document.getElementById('serviceSelect').value = '';
+                onServiceChange();
+            } catch (err) {
+                alert('שגיאה בקביעת התור: ' + err.message);
+            }
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === '1234') {
+                isAdminLoggedIn = true;
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('adminLoginCard').style.display = 'none';
+                initAdminPanel();
+            } else {
+                alert('קוד שגוי!');
+            }
+        }
+
+        function renderScheduleConfigInputs() {
+            const scheduleContainer = document.getElementById('scheduleConfigContainer');
+            scheduleContainer.innerHTML = '';
+            for (let i = 0; i < 7; i++) {
+                const c = sagaSchedule[i] || defaultSchedule[i];
+                scheduleContainer.innerHTML += `
+                    <div class="schedule-row">
+                        <label><input type="checkbox" id="sch_active_${i}" ${c.active ? 'checked' : ''}> יום ${dayNamesHeb[i]}</label>
+                        <div><small>מ-</small><input type="time" id="sch_start_${i}" value="${c.start}" aria-label="שעת התחלה יום ${dayNamesHeb[i]}"></div>
+                        <div><small>עד-</small><input type="time" id="sch_end_${i}" value="${c.end}" aria-label="שעת סיום יום ${dayNamesHeb[i]}"></div>
+                    </div>
+                `;
+            }
+        }
+
+        function initAdminPanel() {
+            document.getElementById('adminAboutText').value = sagaAbout;
+            renderScheduleConfigInputs();
+            renderAdminBlockedCalendar();
+            renderAdminTables();
+        }
+
+        function changeAdminMonth(delta) {
+            adminCalendarDate.setMonth(adminCalendarDate.getMonth() + delta);
+            renderAdminBlockedCalendar();
+        }
+
+        function renderAdminBlockedCalendar() {
+            const grid = document.getElementById('adminBlockedCalendarGrid');
+            grid.innerHTML = '';
+
+            const year = adminCalendarDate.getFullYear();
+            const month = adminCalendarDate.getMonth();
+            document.getElementById('adminCalendarMonthYear').innerText = `${monthNames[month]} ${year}`;
+
+            const dayLetters = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
+            dayLetters.forEach(d => grid.innerHTML += `<div class="day-name">${d}</div>`);
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div></div>`;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isBlocked = sagaBlockedDates.includes(dateStr);
+
+                const dayEl = document.createElement('div');
+                dayEl.className = `day-cell ${isBlocked ? 'admin-blocked' : ''}`;
+                dayEl.innerHTML = isBlocked ? `${day} ✕` : `${day}`;
+                dayEl.onclick = () => toggleAdminBlockedDate(dateStr);
+                grid.appendChild(dayEl);
+            }
+        }
+
+        async function toggleAdminBlockedDate(dateStr) {
+            let updatedBlocked;
+            if (sagaBlockedDates.includes(dateStr)) {
+                updatedBlocked = sagaBlockedDates.filter(d => d !== dateStr);
+            } else {
+                updatedBlocked = [...sagaBlockedDates, dateStr];
+            }
+
+            try {
+                await setDoc(clinicSettingsRef, { blockedDates: updatedBlocked }, { merge: true });
+            } catch (err) {
+                alert('שגיאה בעדכון חסימת תאריך: ' + err.message);
+            }
+        }
+
+        async function saveAbout() {
+            const newAbout = document.getElementById('adminAboutText').value;
+            try {
+                await setDoc(clinicSettingsRef, { about: newAbout }, { merge: true });
+                alert('המידע עלייך נשמר וסונכרן!');
+            } catch (err) {
+                alert('שגיאה בשמירת המידע: ' + err.message);
+            }
+        }
+
+        async function saveScheduleConfig() {
+            const newSchedule = {};
+            for (let i = 0; i < 7; i++) {
+                newSchedule[i] = {
+                    active: document.getElementById(`sch_active_${i}`).checked,
+                    start: document.getElementById(`sch_start_${i}`).value,
+                    end: document.getElementById(`sch_end_${i}`).value
+                };
+            }
+            try {
+                await setDoc(clinicSettingsRef, { schedule: newSchedule }, { merge: true });
+                alert('שעות הפעילות עודכנו וסונכרנו!');
+            } catch (err) {
+                alert('שגיאה בשמירת שעות הפעילות: ' + err.message);
+            }
+        }
+
+        async function addService() {
+            const name = document.getElementById('newServiceName').value.trim();
+            const price = document.getElementById('newServicePrice').value;
+            const duration = document.getElementById('newServiceDuration').value;
+            const desc = document.getElementById('newServiceDesc').value;
+
+            if (!name || !price) return alert('נא למלא שם טיפול ומחיר');
+
+            try {
+                await addDoc(servicesColRef, {
+                    name,
+                    price: Number(price),
+                    duration: Number(duration) || 60,
+                    desc,
+                    createdAt: Date.now()
+                });
+
+                document.getElementById('newServiceName').value = '';
+                document.getElementById('newServicePrice').value = '';
+                document.getElementById('newServiceDuration').value = '60';
+                document.getElementById('newServiceDesc').value = '';
+
+                alert('הטיפול התווסף למערכת וסונכרן!');
+            } catch (err) {
+                alert('שגיאה בהוספת טיפול: ' + err.message);
+            }
+        }
+
+        async function deleteService(id) {
+            try {
+                await deleteDoc(doc(db, "saga_services", id));
+            } catch (err) {
+                alert('שגיאה במחיקת הטיפול: ' + err.message);
+            }
+        }
+
+        async function deleteBooking(id) {
+            try {
+                await deleteDoc(doc(db, "saga_bookings", id));
+            } catch (err) {
+                alert('שגיאה בביטול התור: ' + err.message);
+            }
+        }
+
+        function renderAdminTables() {
+            const st = document.getElementById('adminServicesTable');
+            st.innerHTML = '';
+            sagaServices.forEach(s => {
+                st.innerHTML += `<tr><td>${s.name}</td><td>₪${s.price}</td><td>${s.duration || 60} דק'</td><td><button type="button" class="btn btn-danger" onclick="deleteService('${s.id}')">מחיקה</button></td></tr>`;
+            });
+
+            const bt = document.getElementById('adminBookingsTable');
+            bt.innerHTML = '';
+            sagaBookings.forEach(b => {
+                bt.innerHTML += `<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.serviceName}</td><td>${b.date} בשעה ${b.time}</td><td><button type="button" class="btn btn-danger" onclick="deleteBooking('${b.id}')">ביטול תור</button></td></tr>`;
+            });
+        }
+
+        Object.assign(window, {
+            switchTopTab,
+            onServiceChange,
+            changeMonth,
+            submitBooking,
+            searchClientBookings,
+            cancelClientBooking,
+            openServicePage,
+            closeServicePage,
+            bookFromServicePage,
+            loginAdmin,
+            saveAbout,
+            saveScheduleConfig,
+            changeAdminMonth,
+            addService,
+            deleteService,
+            deleteBooking
+        });
+
+        startRealtimeListeners();
+    </script>
+</body>
+</html>
