@@ -326,6 +326,8 @@ const firebaseConfig = {
   appId: "1:763347024455:web:70f7ff578f5c3443eecf62"
 };
 
+const BOOKING_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxVUt_ADiKt39hpR3U61FHvvMjKsHwzj738iR8e1gcumm5RMPSege14x1wjb0qT4Oj3/exec";
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const clinicSettingsRef = doc(db, "saga_data", "settings");
@@ -626,6 +628,21 @@ function selectTime(time, element) {
   detailsSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+async function sendBookingEmailNotification(bookingData) {
+  try {
+    await fetch(BOOKING_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(bookingData)
+    });
+  } catch (err) {
+    console.error("שגיאה בשליחת התראת מייל:", err);
+  }
+}
+
 async function submitBooking() {
   const name = document.getElementById('clientName').value.trim();
   const phone = document.getElementById('clientPhone').value.trim();
@@ -646,6 +663,13 @@ async function submitBooking() {
 
   try {
     await addDoc(bookingsColRef, { name, phone, serviceName: service.name, date: selectedDateStr, time: selectedTimeStr, createdAt: Date.now() });
+    await sendBookingEmailNotification({
+      name,
+      phone,
+      treatment: service.name,
+      date: selectedDateStr,
+      time: selectedTimeStr
+    });
     alert(`התור נקבע בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
     document.getElementById('clientName').value = '';
     document.getElementById('clientPhone').value = '';
