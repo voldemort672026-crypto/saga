@@ -326,7 +326,7 @@ const firebaseConfig = {
   appId: "1:763347024455:web:70f7ff578f5c3443eecf62"
 };
 
-const BOOKING_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxVUt_ADiKt39hpR3U61FHvvMjKsHwzj738iR8e1gcumm5RMPSege14x1wjb0qT4Oj3/exec";
+const BOOKING_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyloD879C-_Npop7yBt3Yun-AfkGparJ4-1eF8jRh6mL7KbSiE7sfYC4-0jr00sli0/exec";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -487,10 +487,36 @@ function searchClientBookings() {
   });
 }
 
+async function sendBookingEmailNotification(payload) {
+  try {
+    await fetch(BOOKING_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+  } catch (err) {
+    console.error("שגיאה בשליחת התראת מייל:", err);
+  }
+}
+
 async function cancelClientBooking(id) {
+  const bookingToCancel = sagaBookings.find(b => String(b.id) === String(id));
   if (confirm('האם את בטוחה שברצונך לבטל את התור?')) {
     try {
       await deleteDoc(doc(db, "saga_bookings", id));
+      if (bookingToCancel) {
+        await sendBookingEmailNotification({
+          type: "cancel",
+          name: bookingToCancel.name || "",
+          phone: bookingToCancel.phone || "",
+          treatment: bookingToCancel.serviceName || "",
+          date: bookingToCancel.date || "",
+          time: bookingToCancel.time || ""
+        });
+      }
       alert('התור בוטל בהצלחה!');
       searchClientBookings();
       if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
@@ -628,21 +654,6 @@ function selectTime(time, element) {
   detailsSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-async function sendBookingEmailNotification(bookingData) {
-  try {
-    await fetch(BOOKING_WEBHOOK_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(bookingData)
-    });
-  } catch (err) {
-    console.error("שגיאה בשליחת התראת מייל:", err);
-  }
-}
-
 async function submitBooking() {
   const name = document.getElementById('clientName').value.trim();
   const phone = document.getElementById('clientPhone').value.trim();
@@ -664,6 +675,7 @@ async function submitBooking() {
   try {
     await addDoc(bookingsColRef, { name, phone, serviceName: service.name, date: selectedDateStr, time: selectedTimeStr, createdAt: Date.now() });
     await sendBookingEmailNotification({
+      type: "new",
       name,
       phone,
       treatment: service.name,
