@@ -57,6 +57,16 @@ label{display:block;margin-bottom:6px;font-weight:600;font-size:14.5px}
 input,select,textarea{width:100%;padding:12px;min-height:46px;border:1px solid var(--border);border-radius:2px;font-size:16px;font-family:inherit;background:var(--bg-card);color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(184,151,90,.15)}
 
+.intake-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:2px;padding:20px;margin-top:20px}
+.intake-section-title{margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);font-size:1.08em;color:var(--primary-dark)}
+.intake-q-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(235,228,214,.65)}
+.intake-q-text{flex:1 1 280px;font-size:14.5px;font-weight:600}
+.intake-yn-group{display:inline-flex;gap:14px;flex-shrink:0}
+.intake-radio-label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:400;font-size:14px;cursor:pointer}
+.intake-radio-label input[type="radio"]{width:18px;height:18px;min-height:auto;margin:0;cursor:pointer}
+.intake-sub-detail{width:100%;margin-top:8px;padding:10px 12px;background:#fff;border:1px solid var(--border);border-radius:2px}
+.intake-two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+
 .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
 .service-card{border:1px solid var(--border);border-radius:2px;padding:30px 22px;text-align:center;background:var(--bg-card);display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
 .service-card:hover{border-color:var(--primary)}
@@ -114,7 +124,7 @@ th{background:var(--bg-soft)}
 @media(max-width:650px){
   .container{padding:0 12px;margin:24px auto}
   .card{padding:22px}
-  .services-grid,.cancel-search-grid{grid-template-columns:1fr}
+  .services-grid,.cancel-search-grid,.intake-two-cols{grid-template-columns:1fr}
   .cancel-item{flex-direction:column;align-items:stretch}
   .cancel-item .btn{width:100%;margin-top:8px}
   .schedule-row{grid-template-columns:1fr 1fr;gap:8px}
@@ -195,10 +205,74 @@ th{background:var(--bg-soft)}
 </div>
 <div id="detailsSection" style="display:none;margin-top:20px;">
 <hr style="margin-bottom:15px;border:0;border-top:1px solid var(--border);">
-<h3>4. פרטים אישיים לסיום ההזמנה</h3>
-<div class="form-group"><label for="clientName">שם מלא:</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
-<div class="form-group"><label for="clientPhone">מספר טלפון:</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
-<button type="button" class="btn" style="width:100%;font-size:1.1em;margin-top:10px;" onclick="submitBooking()">אשרי וקבעי תור</button>
+<h3>4. פרטים אישיים וכרטיס אבחנת עור</h3>
+<div class="form-group"><label for="clientName">שם מלא (חובה):</label><input type="text" id="clientName" placeholder="הכניסי שם מלא" required></div>
+<div class="form-group"><label for="clientPhone">מספר טלפון (חובה):</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
+
+<div class="intake-box" id="skinIntakeForm">
+<h3 style="margin-bottom:4px;">כרטיס אבחנת עור (חובה למלא את כל הסעיפים)</h3>
+<p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-muted);">השאלון נשמר ישירות לדרייב של המטפלת לצורך התאמת הטיפול.</p>
+
+<div class="form-group">
+<label for="intakeAgeGroup">גיל הלקוח/ה (חובה):</label>
+<select id="intakeAgeGroup" required>
+<option value="">-- בחרי טווח גילאים --</option>
+<option value="מתחת ל-20">מתחת ל-20</option>
+<option value="בין 20-29">בין 20-29</option>
+<option value="בין 30-39">בין 30-39</option>
+<option value="בין 40-49">בין 40-49</option>
+<option value="50+">50+</option>
+</select>
+</div>
+
+<h4 class="intake-section-title">1. אנמנזה</h4>
+<div id="anamnesisQuestionsContainer"></div>
+
+<h4 class="intake-section-title">2. היסטוריה רפואית ושימוש בתרופות ו/או בתכשירים לעור</h4>
+<div id="medicalHistoryQuestionsContainer"></div>
+
+<h4 class="intake-section-title">3. הרגלים וסגנון חיים</h4>
+
+<div class="intake-q-row">
+<div class="intake-q-text">א. עישון (חובה):</div>
+<div class="intake-yn-group">
+<label class="intake-radio-label"><input type="radio" name="q_smoking" value="כן" onchange="toggleSmokingDetails()"> כן</label>
+<label class="intake-radio-label"><input type="radio" name="q_smoking" value="לא" onchange="toggleSmokingDetails()"> לא</label>
+</div>
+<div class="intake-sub-detail" id="smokingDetailsBox" style="display:none;">
+<div class="intake-two-cols">
+<div>
+<label for="smokingYears">כמה שנים? (חובה):</label>
+<input type="text" id="smokingYears" placeholder="לדוגמה: 5 שנים">
+</div>
+<div>
+<label for="cigarettesPerDay">מספר סיגריות ליום (חובה):</label>
+<input type="text" id="cigarettesPerDay" placeholder="לדוגמה: 10">
+</div>
+</div>
+</div>
+</div>
+
+<div class="intake-q-row">
+<div class="intake-q-text">ב. רמת חשיפה לשמש עקב עיסוק, הרגלים ו/או תחביבים (חובה):</div>
+<div style="width:100%;margin-top:6px;">
+<select id="sunExposureLevel" onchange="toggleSunDetails()" required>
+<option value="">-- בחרי רמת חשיפה לשמש --</option>
+<option value="חשיפה נמוכה (בעיקר בתוך מבנים / משרד)">חשיפה נמוכה (בעיקר בתוך מבנים / משרד)</option>
+<option value="חשיפה בינונית (יציאות יומיומיות / פעילות בחוץ לסירוגין)">חשיפה בינונית (יציאות יומיומיות / פעילות בחוץ לסירוגין)</option>
+<option value="חשיפה גבוהה (שהייה ממושכת בשמש / עבודה או תחביב בחוץ)">חשיפה גבוהה (שהייה ממושכת בשמש / עבודה או תחביב בחוץ)</option>
+<option value="חשיפה עונתית / בסופי שבוע ובים/בריכה בלבד">חשיפה עונתית / בסופי שבוע ובים/בריכה בלבד</option>
+<option value="ללא חשיפה לשמש">ללא חשיפה לשמש</option>
+</select>
+<div class="intake-sub-detail" id="sunDetailsBox" style="display:none;">
+<label for="sunExposureNotes">פירוט העיסוק, ההרגלים או התחביבים בשמש (חובה):</label>
+<input type="text" id="sunExposureNotes" placeholder="לדוגמה: ריצה בבוקר, עבודה מחוץ למשרד, ים/בריכה">
+</div>
+</div>
+</div>
+</div>
+
+<button type="button" class="btn" style="width:100%;font-size:1.1em;margin-top:16px;" onclick="submitBooking()">אשרי, שלחי לדרייב וקבעי תור</button>
 </div>
 </div>
 </div>
@@ -323,6 +397,240 @@ const db = getFirestore(app);
 const clinicSettingsRef = doc(db, "saga_data", "settings");
 const servicesColRef = collection(db, "saga_services");
 const bookingsColRef = collection(db, "saga_bookings");
+const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxs7ppJMQR8FVPJqJmt1PUXMKO8ALQmY-dxsStxfCV0dLs-Ua8pf5_yLiRh85hPnRTi/exec";
+
+const anamnesisItems = [
+  { id:"q1_a", label:"א. האם סובלת מהחלמה איטית של פצעים וצלקות בעור?" },
+  { id:"q1_b", label:"ב. האם סובלת מגירוי בעור?" },
+  { id:"q1_g", label:"ג. האם בהריון?" },
+  { id:"q1_d", label:"ד. האם לאחר לידה?" },
+  { id:"q1_h", label:"ה. האם בטיפולי פוריות?" },
+  { id:"q1_v", label:"ו. האם סובלת מסכרת?" },
+  { id:"q1_z", label:"ז. האם הסכרת מאוזנת באמצעות תרופות?" },
+  { id:"q1_ch", label:"ח. האם סובלת ממחלות לב?" },
+  { id:"q1_t", label:"ט. האם יש קוצב לב/מסתם לב מלאכותי?" },
+  { id:"q1_y", label:"י. האם סובלת מלחץ דם גבוה/נמוך?" },
+  { id:"q1_ya", label:"יא. האם סובלת מחוסר איזון של בלוטת התריס?" },
+  { id:"q1_yb", label:"יב. האם סובלת מהרפס?" },
+  { id:"q1_yg", label:"יג. האם סובלת מהפטיטיס?" },
+  { id:"q1_yd", label:"יד. האם את נשאית של HIV?" },
+  { id:"q1_tov", label:"טו. האם את סובלת מאפילפסיה?" },
+  { id:"q1_tz", label:"טז. האם יש מתכת בתוך או על גופך?" },
+  { id:"q1_yz", label:"יז. האם יש שיניים תותבות, כתר עשוי מתכת או שתלים?" },
+  { id:"q1_ych", label:"יח. האם סובלת מאלרגיה?" },
+  { id:"q1_yt", label:"יט. האם הינך סובלת ממחלה אחרת, או בעיה בריאותית אחרת?" }
+];
+
+const medicalHistoryItems = [
+  { id:"q2_a", label:"א. האם סבלת מאקנה בעבר?" },
+  { id:"q2_b", label:"ב. האם משתמשת ברואקוטן?" },
+  { id:"q2_g", label:"ג. האם טופלת בעבר, ומהי הסטטיס הטיפולי?" },
+  { id:"q2_d", label:"ד. האם את משתמשת ברטין A?" },
+  { id:"q2_h", label:"ה. הינך משתמשת בתכשירים למריחה על העור במרשם רופא?", detailId:"q2_h_detail", detailLabel:"רשמי את שם התרופה (חובה):", detailPlaceholder:"שם התרופה במרשם רופא" },
+  { id:"q2_v", label:"ו. האם היו לך מחלות עור בעבר?", detailId:"q2_v_detail", detailLabel:"רשמי את שם המחלות (חובה):", detailPlaceholder:"שם מחלות העור בעבר" },
+  { id:"q2_z", label:"ז. האם את משתמשת בגלולות למניעת הריון?" },
+  { id:"q2_ch", label:"ח. באלו תכשירי טיפוח הנך שמתמשת על בסיס יומיומי? (סבון, סרום, קרם הגנה, אחר)", isTextChoice:true }
+];
+
+function renderIntakeQuestions() {
+  const anaContainer = document.getElementById('anamnesisQuestionsContainer');
+  anaContainer.innerHTML = anamnesisItems.map(item => `
+    <div class="intake-q-row">
+      <div class="intake-q-text">${item.label} (חובה)</div>
+      <div class="intake-yn-group">
+        <label class="intake-radio-label"><input type="radio" name="${item.id}" value="כן"> כן</label>
+        <label class="intake-radio-label"><input type="radio" name="${item.id}" value="לא"> לא</label>
+      </div>
+    </div>
+  `).join('');
+
+  const medContainer = document.getElementById('medicalHistoryQuestionsContainer');
+  medContainer.innerHTML = medicalHistoryItems.map(item => {
+    if (item.isTextChoice) {
+      return `
+        <div class="intake-q-row">
+          <div class="intake-q-text">${item.label} (חובה)</div>
+          <div style="width:100%;margin-top:6px;">
+            <input type="text" id="${item.id}" placeholder="לדוגמה: סבון פנים, סרום לחות, קרם הגנה">
+          </div>
+        </div>`;
+    }
+    const hasDetail = Boolean(item.detailId);
+    const fnCall = hasDetail ? `onchange="toggleQuestionDetail('${item.id}', '${item.detailId}')"` : '';
+    return `
+      <div class="intake-q-row">
+        <div class="intake-q-text">${item.label} (חובה)</div>
+        <div class="intake-yn-group">
+          <label class="intake-radio-label"><input type="radio" name="${item.id}" value="כן" ${fnCall}> כן</label>
+          <label class="intake-radio-label"><input type="radio" name="${item.id}" value="לא" ${fnCall}> לא</label>
+        </div>
+        ${hasDetail ? `
+          <div class="intake-sub-detail" id="${item.detailId}Box" style="display:none;">
+            <label for="${item.detailId}">${item.detailLabel}</label>
+            <input type="text" id="${item.detailId}" placeholder="${item.detailPlaceholder}">
+          </div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function toggleQuestionDetail(radioName, detailId) {
+  const checked = document.querySelector(`input[name="${radioName}"]:checked`);
+  const box = document.getElementById(detailId + 'Box');
+  const input = document.getElementById(detailId);
+  if (!box || !input) return;
+  if (checked && checked.value === 'כן') {
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+    input.value = '';
+  }
+}
+
+function toggleSmokingDetails() {
+  const checked = document.querySelector('input[name="q_smoking"]:checked');
+  const box = document.getElementById('smokingDetailsBox');
+  const years = document.getElementById('smokingYears');
+  const cigs = document.getElementById('cigarettesPerDay');
+  if (checked && checked.value === 'כן') {
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+    years.value = '';
+    cigs.value = '';
+  }
+}
+
+function toggleSunDetails() {
+  const level = document.getElementById('sunExposureLevel').value;
+  const box = document.getElementById('sunDetailsBox');
+  const notes = document.getElementById('sunExposureNotes');
+  if (level && level !== 'ללא חשיפה לשמש') {
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+    notes.value = '';
+  }
+}
+
+function resetIntakeForm() {
+  document.getElementById('intakeAgeGroup').value = '';
+  [...anamnesisItems, ...medicalHistoryItems].forEach(item => {
+    if (item.isTextChoice) {
+      const el = document.getElementById(item.id);
+      if (el) el.value = '';
+    } else {
+      document.querySelectorAll(`input[name="${item.id}"]`).forEach(r => { r.checked = false; });
+      if (item.detailId) {
+        const box = document.getElementById(item.detailId + 'Box');
+        const input = document.getElementById(item.detailId);
+        if (box) box.style.display = 'none';
+        if (input) input.value = '';
+      }
+    }
+  });
+  document.querySelectorAll('input[name="q_smoking"]').forEach(r => { r.checked = false; });
+  document.getElementById('smokingDetailsBox').style.display = 'none';
+  document.getElementById('smokingYears').value = '';
+  document.getElementById('cigarettesPerDay').value = '';
+  document.getElementById('sunExposureLevel').value = '';
+  document.getElementById('sunDetailsBox').style.display = 'none';
+  document.getElementById('sunExposureNotes').value = '';
+}
+
+function collectAndValidateIntake() {
+  const ageGroup = document.getElementById('intakeAgeGroup').value.trim();
+  if (!ageGroup) {
+    alert('נא לבחור טווח גילאים בכרטיס אבחנת העור.');
+    document.getElementById('intakeAgeGroup').focus();
+    return null;
+  }
+
+  const anamnesis = {};
+  for (const item of anamnesisItems) {
+    const sel = document.querySelector(`input[name="${item.id}"]:checked`);
+    if (!sel) {
+      alert(`נא לענות על השאלה (${item.label}) — חובה.`);
+      return null;
+    }
+    anamnesis[item.id] = { question: item.label, answer: sel.value };
+  }
+
+  const medicalHistory = {};
+  for (const item of medicalHistoryItems) {
+    if (item.isTextChoice) {
+      const val = document.getElementById(item.id).value.trim();
+      if (!val) {
+        alert('נא למלא את תכשירי הטיפוח היומיומיים — חובה.');
+        document.getElementById(item.id).focus();
+        return null;
+      }
+      medicalHistory[item.id] = { question: item.label, answer: val };
+    } else {
+      const sel = document.querySelector(`input[name="${item.id}"]:checked`);
+      if (!sel) {
+        alert(`נא לענות על השאלה (${item.label}) — חובה.`);
+        return null;
+      }
+      let detailValue = "";
+      if (sel.value === 'כן' && item.detailId) {
+        detailValue = document.getElementById(item.detailId).value.trim();
+        if (!detailValue) {
+          alert(`נא למלא פירוט עבור (${item.label}) — חובה.`);
+          document.getElementById(item.detailId).focus();
+          return null;
+        }
+      }
+      medicalHistory[item.id] = { question: item.label, answer: sel.value, details: detailValue };
+    }
+  }
+
+  const smokingSel = document.querySelector('input[name="q_smoking"]:checked');
+  if (!smokingSel) {
+    alert('נא לענות על שאלת העישון — חובה.');
+    return null;
+  }
+  let smokingYears = "";
+  let cigarettesPerDay = "";
+  if (smokingSel.value === 'כן') {
+    smokingYears = document.getElementById('smokingYears').value.trim();
+    cigarettesPerDay = document.getElementById('cigarettesPerDay').value.trim();
+    if (!smokingYears || !cigarettesPerDay) {
+      alert('נא למלא כמה שנים ומספר סיגריות ליום — חובה.');
+      return null;
+    }
+  }
+
+  const sunLevel = document.getElementById('sunExposureLevel').value.trim();
+  if (!sunLevel) {
+    alert('נא לבחור רמת חשיפה לשמש — חובה.');
+    document.getElementById('sunExposureLevel').focus();
+    return null;
+  }
+  let sunNotes = "";
+  if (sunLevel !== 'ללא חשיפה לשמש') {
+    sunNotes = document.getElementById('sunExposureNotes').value.trim();
+    if (!sunNotes) {
+      alert('נא לפרט את העיסוק, ההרגלים או התחביבים בשמש — חובה.');
+      document.getElementById('sunExposureNotes').focus();
+      return null;
+    }
+  }
+
+  return {
+    ageGroup,
+    anamnesis,
+    medicalHistory,
+    lifestyle: {
+      smoking: smokingSel.value,
+      smokingYears,
+      cigarettesPerDay,
+      sunExposureLevel: sunLevel,
+      sunExposureNotes: sunNotes
+    }
+  };
+}
+
+renderIntakeQuestions();
 
 const defaultSchedule = {
   0:{active:true,start:"09:00",end:"17:00"},
@@ -636,9 +944,20 @@ async function submitBooking() {
     return;
   }
 
+  const intakeForm = collectAndValidateIntake();
+  if (!intakeForm) return;
+
   try {
-    await addDoc(bookingsColRef, { name, phone, serviceName: service.name, date: selectedDateStr, time: selectedTimeStr, createdAt: Date.now() });
-    fetch("https://script.google.com/macros/s/AKfycbxs7ppJMQR8FVPJqJmt1PUXMKO8ALQmY-dxsStxfCV0dLs-Ua8pf5_yLiRh85hPnRTi/exec", {
+    await addDoc(bookingsColRef, {
+      name,
+      phone,
+      serviceName: service.name,
+      date: selectedDateStr,
+      time: selectedTimeStr,
+      intakeForm,
+      createdAt: Date.now()
+    });
+    fetch(DRIVE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: {
@@ -649,12 +968,15 @@ async function submitBooking() {
         phone,
         treatment: service.name,
         date: selectedDateStr,
-        time: selectedTimeStr
+        time: selectedTimeStr,
+        saveToDrive: true,
+        intakeForm
       })
-    }).catch((err) => console.error("שגיאה בשליחת המייל:", err));
-    alert(`התור נקבע בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
+    }).catch((err) => console.error("שגיאה בשליחת השאלון לדרייב:", err));
+    alert(`התור וכרטיס אבחנת העור נשלחו ונשמרו בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
     document.getElementById('clientName').value = '';
     document.getElementById('clientPhone').value = '';
+    resetIntakeForm();
     document.getElementById('serviceSelect').value = '';
     onServiceChange();
   } catch (err) { alert('שגיאה בקביעת התור: ' + err.message); }
@@ -790,7 +1112,7 @@ function renderAdminTables() {
   });
 }
 
-Object.assign(window, { switchTopTab, onServiceChange, changeMonth, submitBooking, searchClientBookings, cancelClientBooking, openServicePage, closeServicePage, bookFromServicePage, loginAdmin, saveAbout, saveScheduleConfig, changeAdminMonth, addService, deleteService, deleteBooking });
+Object.assign(window, { switchTopTab, onServiceChange, changeMonth, submitBooking, searchClientBookings, cancelClientBooking, openServicePage, closeServicePage, bookFromServicePage, loginAdmin, saveAbout, saveScheduleConfig, changeAdminMonth, addService, deleteService, deleteBooking, toggleQuestionDetail, toggleSmokingDetails, toggleSunDetails });
 
 startRealtimeListeners();
 </script>
