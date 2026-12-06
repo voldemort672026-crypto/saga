@@ -33,9 +33,6 @@ h2::after{content:"";display:block;width:36px;height:1px;background:var(--primar
 .top-header{background:rgba(255,253,249,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:800}
 .header-inner{max-width:980px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand-box{display:flex;flex-direction:column;align-items:flex-start;flex-shrink:0;cursor:pointer}
-.brand-logo-circle{display:inline-flex;align-items:center;gap:10px}
-.brand-emblem{width:42px;height:42px;border-radius:50%;border:1px solid var(--primary);color:var(--primary-dark);display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:13px}
-.brand-title-group{display:flex;flex-direction:column}
 .brand-name{margin:0;font-size:1.5em;letter-spacing:.28em;color:var(--ink);line-height:1.1}
 .brand-sub{margin:2px 0 0;font-size:12px;color:var(--ink-muted);line-height:1.2}
 .header-nav{display:flex;align-items:center;flex-wrap:wrap;gap:28px}
@@ -143,7 +140,8 @@ th{background:var(--bg-soft)}
 <header class="top-header">
 <div class="header-inner">
 <div class="brand-box" onclick="switchTopTab('services')">
-<img src="https://voldemort672026-crypto.github.io/saga/image_f67211.jpg" alt="SAGA - WELL-AGING BOUTIQUE" style="height:56px;width:auto;display:block;object-fit:contain;">
+<span class="brand-name">SAGA</span>
+<span class="brand-sub">קליניקת בוטיק לקוסמטיקה וטיפוח</span>
 </div>
 <nav class="header-nav" aria-label="תפריט עליון">
 <button type="button" class="nav-link-btn active" id="nav-services" onclick="switchTopTab('services')">הטיפולים שלי</button>
