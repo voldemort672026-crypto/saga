@@ -397,7 +397,7 @@ const db = getFirestore(app);
 const clinicSettingsRef = doc(db, "saga_data", "settings");
 const servicesColRef = collection(db, "saga_services");
 const bookingsColRef = collection(db, "saga_bookings");
-const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBSgAud7f18gJxG2clzqLlpqkZnNvTiIgxKhYOEck89azzB_xzSnJjTvmgThn7-Ok3/exec";
+const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyi2KQbjiMaaYocp4kAOewmR8-v5CbjxGUvn5v1bVC_Vxte6zBMwkVL6kPFvPKhXHIS/exec";
 
 const anamnesisItems = [
   { id:"q1_a", label:"א. האם סובלת מהחלמה איטית של פצעים וצלקות בעור?" },
@@ -961,7 +961,7 @@ async function submitBooking() {
       method: "POST",
       mode: "no-cors",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "text/plain;charset=utf-8"
       },
       body: JSON.stringify({
         name,
