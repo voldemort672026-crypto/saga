@@ -58,7 +58,7 @@ input,select,textarea{width:100%;padding:12px;min-height:46px;border:1px solid v
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(184,151,90,.15)}
 
 .intake-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:2px;padding:20px;margin-top:20px}
-.intake-section-title{margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);font-size:1.08em;color:var(--primary-dark)}
+.intake-section-title{margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);font-size:1.08em;color:var(--primary-dark)}
 .intake-q-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(235,228,214,.65)}
 .intake-q-text{flex:1 1 280px;font-size:14.5px;font-weight:600}
 .intake-yn-group{display:inline-flex;gap:14px;flex-shrink:0}
@@ -210,18 +210,18 @@ th{background:var(--bg-soft)}
 <div class="form-group"><label for="clientPhone">מספר טלפון (חובה):</label><input type="tel" id="clientPhone" placeholder="050-0000000" required></div>
 
 <div class="intake-box" id="skinIntakeForm">
-<h3 style="margin-bottom:4px;">כרטיס אבחנת עור (חובה למלא את כל הסעיפים)</h3>
-<p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-muted);">השאלון נשמר ישירות לדרייב של המטפלת לצורך התאמת הטיפול.</p>
+<h3 style="margin-bottom:4px;">כרטיס אבחנת עור (חובה למלא את כל השאלות)</h3>
+<p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-muted);">השאלון נשמר אוטומטית לדרייב של המטפלת.</p>
 
 <div class="form-group">
 <label for="intakeAgeGroup">גיל הלקוח/ה (חובה):</label>
 <select id="intakeAgeGroup" required>
-<option value="">-- בחרי טווח גילאים --</option>
+<option value="">-- בחרי קבוצת גיל --</option>
 <option value="מתחת ל-20">מתחת ל-20</option>
 <option value="בין 20-29">בין 20-29</option>
 <option value="בין 30-39">בין 30-39</option>
 <option value="בין 40-49">בין 40-49</option>
-<option value="50+">50+</option>
+<option value="+50">+50</option>
 </select>
 </div>
 
@@ -257,16 +257,16 @@ th{background:var(--bg-soft)}
 <div class="intake-q-text">ב. רמת חשיפה לשמש עקב עיסוק, הרגלים ו/או תחביבים (חובה):</div>
 <div style="width:100%;margin-top:6px;">
 <select id="sunExposureLevel" onchange="toggleSunDetails()" required>
-<option value="">-- בחרי רמת חשיפה לשמש --</option>
+<option value="">-- בחרי אפשרות --</option>
 <option value="חשיפה נמוכה (בעיקר בתוך מבנים / משרד)">חשיפה נמוכה (בעיקר בתוך מבנים / משרד)</option>
-<option value="חשיפה בינונית (יציאות יומיומיות / פעילות בחוץ לסירוגין)">חשיפה בינונית (יציאות יומיומיות / פעילות בחוץ לסירוגין)</option>
+<option value="חשיפה בינונית (יציאות רגילות / פעילות בחוץ לסירוגין)">חשיפה בינונית (יציאות רגילות / פעילות בחוץ לסירוגין)</option>
 <option value="חשיפה גבוהה (שהייה ממושכת בשמש / עבודה או תחביב בחוץ)">חשיפה גבוהה (שהייה ממושכת בשמש / עבודה או תחביב בחוץ)</option>
-<option value="חשיפה עונתית / בסופי שבוע ובים/בריכה בלבד">חשיפה עונתית / בסופי שבוע ובים/בריכה בלבד</option>
+<option value="חשיפה עונתית / בסופי שבוע ובים או בבריכה">חשיפה עונתית / בסופי שבוע ובים או בבריכה</option>
 <option value="ללא חשיפה לשמש">ללא חשיפה לשמש</option>
 </select>
 <div class="intake-sub-detail" id="sunDetailsBox" style="display:none;">
 <label for="sunExposureNotes">פירוט העיסוק, ההרגלים או התחביבים בשמש (חובה):</label>
-<input type="text" id="sunExposureNotes" placeholder="לדוגמה: ריצה בבוקר, עבודה מחוץ למשרד, ים/בריכה">
+<input type="text" id="sunExposureNotes" placeholder="לדוגמה: עבודה בחוץ, ריצה, ים/בריכה">
 </div>
 </div>
 </div>
@@ -397,7 +397,7 @@ const db = getFirestore(app);
 const clinicSettingsRef = doc(db, "saga_data", "settings");
 const servicesColRef = collection(db, "saga_services");
 const bookingsColRef = collection(db, "saga_bookings");
-const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxs7ppJMQR8FVPJqJmt1PUXMKO8ALQmY-dxsStxfCV0dLs-Ua8pf5_yLiRh85hPnRTi/exec";
+const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_415JG82iZzHqTsJ3iqRb2GGAmCd2S6ecvdrSZI2iEK7D8Nws2kMPzGnyzi-ingug/exec";
 
 const anamnesisItems = [
   { id:"q1_a", label:"א. האם סובלת מהחלמה איטית של פצעים וצלקות בעור?" },
@@ -424,12 +424,12 @@ const anamnesisItems = [
 const medicalHistoryItems = [
   { id:"q2_a", label:"א. האם סבלת מאקנה בעבר?" },
   { id:"q2_b", label:"ב. האם משתמשת ברואקוטן?" },
-  { id:"q2_g", label:"ג. האם טופלת בעבר, ומהי הסטטיס הטיפולי?" },
+  { id:"q2_g", label:"ג. האם טופלת בעבר, ומהי הסטטוס הטיפולי?", detailId:"q2_g_detail", detailLabel:"מהו הסטטוס / התוצאה הטיפולית? (חובה):", detailPlaceholder:"פרטי את המצב או הסטטוס הטיפולי" },
   { id:"q2_d", label:"ד. האם את משתמשת ברטין A?" },
   { id:"q2_h", label:"ה. הינך משתמשת בתכשירים למריחה על העור במרשם רופא?", detailId:"q2_h_detail", detailLabel:"רשמי את שם התרופה (חובה):", detailPlaceholder:"שם התרופה במרשם רופא" },
   { id:"q2_v", label:"ו. האם היו לך מחלות עור בעבר?", detailId:"q2_v_detail", detailLabel:"רשמי את שם המחלות (חובה):", detailPlaceholder:"שם מחלות העור בעבר" },
   { id:"q2_z", label:"ז. האם את משתמשת בגלולות למניעת הריון?" },
-  { id:"q2_ch", label:"ח. באלו תכשירי טיפוח הנך שמתמשת על בסיס יומיומי? (סבון, סרום, קרם הגנה, אחר)", isTextChoice:true }
+  { id:"q2_ch", label:"ח. באלו תכשירי טיפוח הנך משתמשת על בסיס יומיומי? (סבון, סרום, קרם הגנה, אחר)", isTextChoice:true }
 ];
 
 function renderIntakeQuestions() {
@@ -451,7 +451,7 @@ function renderIntakeQuestions() {
         <div class="intake-q-row">
           <div class="intake-q-text">${item.label} (חובה)</div>
           <div style="width:100%;margin-top:6px;">
-            <input type="text" id="${item.id}" placeholder="לדוגמה: סבון פנים, סרום לחות, קרם הגנה">
+            <input type="text" id="${item.id}" placeholder="לדוגמה: סבון, סרום, קרם הגנה">
           </div>
         </div>`;
     }
@@ -540,7 +540,7 @@ function resetIntakeForm() {
 function collectAndValidateIntake() {
   const ageGroup = document.getElementById('intakeAgeGroup').value.trim();
   if (!ageGroup) {
-    alert('נא לבחור טווח גילאים בכרטיס אבחנת העור.');
+    alert('נא לבחור קבוצת גיל בכרטיס אבחנת העור.');
     document.getElementById('intakeAgeGroup').focus();
     return null;
   }
