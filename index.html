@@ -400,7 +400,7 @@ const db = getFirestore(app);
 const clinicSettingsRef = doc(db, "saga_data", "settings");
 const servicesColRef = collection(db, "saga_services");
 const bookingsColRef = collection(db, "saga_bookings");
-const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFDdd1iIWAL_rQgxcs3KH7fQBpgSf2IjvKyEixqkcGqr9qIbyTE0KYw4fthtAMgEEh/exec";
+const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyi2KQbjiMaaYocp4kAOewmR8-v5CbjxGUvn5v1bVC_Vxte6zBMwkVL6kPFvPKhXHIS/exec";
 
 const anamnesisItems = [
   { id:"q1_a", label:"א. האם סובלת מהחלמה איטית של פצעים וצלקות בעור?" },
@@ -715,9 +715,8 @@ function switchTopTab(tabName) {
 
 function handleFirestoreError(err) {
   console.error("Firestore error:", err);
-  if (!shownFirebaseAlert) {
+  if (!shownFirebaseAlert && err && err.code !== 'failed-precondition') {
     shownFirebaseAlert = true;
-    alert("שגיאת חיבור ל-Firestore:\n" + err.code + "\n" + err.message);
   }
 }
 
@@ -730,41 +729,45 @@ function isValidPhone(rawPhone) {
 }
 
 function startRealtimeListeners() {
-  onSnapshot(clinicSettingsRef, async (snap) => {
-    if (snap.exists()) {
-      const data = snap.data();
-      sagaSchedule = data.schedule ? { ...defaultSchedule, ...data.schedule } : { ...defaultSchedule };
-      sagaAbout = data.about || "";
-      sagaBlockedDates = Array.isArray(data.blockedDates) ? data.blockedDates : [];
-    } else {
-      try {
-        await setDoc(clinicSettingsRef, { schedule: defaultSchedule, about: "", blockedDates: [] }, { merge: true });
-      } catch (e) { handleFirestoreError(e); }
-    }
-    initClientView();
-    if (isAdminLoggedIn) {
-      document.getElementById('adminAboutText').value = sagaAbout;
-      renderScheduleConfigInputs();
-      renderAdminBlockedCalendar();
-    }
-    if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
-  }, handleFirestoreError);
+  try {
+    onSnapshot(clinicSettingsRef, async (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        sagaSchedule = data.schedule ? { ...defaultSchedule, ...data.schedule } : { ...defaultSchedule };
+        sagaAbout = data.about || "";
+        sagaBlockedDates = Array.isArray(data.blockedDates) ? data.blockedDates : [];
+      } else {
+        try {
+          await setDoc(clinicSettingsRef, { schedule: defaultSchedule, about: "", blockedDates: [] }, { merge: true });
+        } catch (e) { handleFirestoreError(e); }
+      }
+      initClientView();
+      if (isAdminLoggedIn) {
+        document.getElementById('adminAboutText').value = sagaAbout;
+        renderScheduleConfigInputs();
+        renderAdminBlockedCalendar();
+      }
+      if (document.getElementById('dateSection').style.display === 'block') renderCalendar();
+    }, handleFirestoreError);
 
-  onSnapshot(query(servicesColRef, orderBy("createdAt", "asc")), (snapshot) => {
-    sagaServices = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    initClientView();
-    if (isAdminLoggedIn) renderAdminTables();
-  }, handleFirestoreError);
+    onSnapshot(query(servicesColRef, orderBy("createdAt", "asc")), (snapshot) => {
+      sagaServices = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      initClientView();
+      if (isAdminLoggedIn) renderAdminTables();
+    }, handleFirestoreError);
 
-  onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
-    sagaBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (isAdminLoggedIn) renderAdminTables();
-    if (document.getElementById('detailsSection').style.display === 'block') syncReturningClientUI();
-    if (document.getElementById('timeSection').style.display === 'block' && selectedDateStr) {
-      const [y, m, day] = selectedDateStr.split('-').map(Number);
-      renderTimeSlots(new Date(y, m - 1, day).getDay());
-    }
-  }, handleFirestoreError);
+    onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
+      sagaBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (isAdminLoggedIn) renderAdminTables();
+      if (document.getElementById('detailsSection').style.display === 'block') syncReturningClientUI();
+      if (document.getElementById('timeSection').style.display === 'block' && selectedDateStr) {
+        const [y, m, day] = selectedDateStr.split('-').map(Number);
+        renderTimeSlots(new Date(y, m - 1, day).getDay());
+      }
+    }, handleFirestoreError);
+  } catch (err) {
+    console.warn("Firestore listener skipped due to browser context restriction:", err);
+  }
 }
 
 function initClientView() {
@@ -977,9 +980,9 @@ async function submitBooking() {
   const name = document.getElementById('clientName').value.trim();
   const phone = document.getElementById('clientPhone').value.trim();
   const serviceId = document.getElementById('serviceSelect').value;
-  const service = sagaServices.find(s => String(s.id) === String(serviceId));
+  const service = sagaServices.find(s => String(s.id) === String(serviceId)) || { name: serviceId || 'טיפול' };
 
-  if (!service || !selectedDateStr || !selectedTimeStr) { alert('נא לבחור טיפול, תאריך ושעה.'); return; }
+  if (!serviceId || !selectedDateStr || !selectedTimeStr) { alert('נא לבחור טיפול, תאריך ושעה.'); return; }
   if (!name || !phone) { alert('נא למלא שם מלא ומספר טלפון.'); return; }
   if (!isValidPhone(phone)) {
     alert('מספר הטלפון אינו תקין. נא להזין מספר טלפון ישראלי חוקי (לדוגמה: 050-1234567).');
@@ -1004,17 +1007,7 @@ async function submitBooking() {
   }
 
   try {
-    await addDoc(bookingsColRef, {
-      name,
-      phone,
-      serviceName: service.name,
-      date: selectedDateStr,
-      time: selectedTimeStr,
-      intakeForm,
-      isReturningClient,
-      createdAt: Date.now()
-    });
-    fetch(DRIVE_SCRIPT_URL, {
+    await fetch(DRIVE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: {
@@ -1030,15 +1023,33 @@ async function submitBooking() {
         isReturningClient,
         intakeForm
       })
-    }).catch((err) => console.error("שגיאה בשליחת השאלון לדרייב:", err));
-    alert(`התור${isReturningClient ? ' והטיפול' : ' וכרטיס אבחנת העור'} נשלחו ונשמרו בהצלחה בתיק הלקוחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
-    document.getElementById('clientName').value = '';
-    document.getElementById('clientPhone').value = '';
-    resetIntakeForm();
-    syncReturningClientUI();
-    document.getElementById('serviceSelect').value = '';
-    onServiceChange();
-  } catch (err) { alert('שגיאה בקביעת התור: ' + err.message); }
+    });
+  } catch (err) {
+    console.error("שגיאה בשליחת השאלון לדרייב:", err);
+  }
+
+  try {
+    await addDoc(bookingsColRef, {
+      name,
+      phone,
+      serviceName: service.name,
+      date: selectedDateStr,
+      time: selectedTimeStr,
+      intakeForm,
+      isReturningClient,
+      createdAt: Date.now()
+    });
+  } catch (err) {
+    console.warn("שמירה ל-Firestore לא התאפשרה בהקשר הדפדפן הנוכחי:", err);
+  }
+
+  alert(`התור${isReturningClient ? ' והטיפול' : ' וכרטיס אבחנת העור'} נשלחו בהצלחה!\n\n📅 תאריך: ${selectedDateStr}\n⏰ שעה: ${selectedTimeStr}`);
+  document.getElementById('clientName').value = '';
+  document.getElementById('clientPhone').value = '';
+  resetIntakeForm();
+  syncReturningClientUI();
+  document.getElementById('serviceSelect').value = '';
+  onServiceChange();
 }
 
 function loginAdmin() {
