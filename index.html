@@ -110,6 +110,9 @@ th{background:var(--bg-soft)}
 .schedule-row label{margin:0;display:flex;align-items:center;gap:8px;cursor:pointer}
 .schedule-row input[type="checkbox"]{width:20px;height:20px;min-height:auto;margin:0}
 
+.test-drive-box{background:var(--bg-soft);border:1px solid var(--primary);border-radius:2px;padding:18px;margin-top:12px}
+.test-drive-status{margin-top:10px;font-size:14px;font-weight:600;color:var(--primary-dark);min-height:22px}
+
 .saga-hero{padding:8px 0 36px}
 .saga-hero-frame{border:1px solid var(--primary);outline:1px solid var(--border);outline-offset:6px;padding:72px 24px;text-align:center;background:#fff}
 .saga-hero h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.2;margin:0 0 18px;color:var(--ink)}
@@ -313,6 +316,19 @@ th{background:var(--bg-soft)}
 <div class="card">
 <h2>פאנל ניהול SAGA</h2>
 
+<h3>מצב ניסיון — שליחה לדרייב עם טלפון רנדומלי</h3>
+<div class="test-drive-box">
+<p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-muted);">בכל לחיצה מופק מספר טלפון רנדומלי חדש (למשל 050/052/053/054/058) ונשלחת בדיקה ל-Google Drive לבדיקת תיקיות, טבלאות ומייל.</p>
+<div class="form-group" style="margin-bottom:12px;">
+<label for="testPhoneInput">מספר טלפון רנדומלי נוכחי (אפשר לערוך או להחליף אוטומטית בלחיצה):</label>
+<input type="tel" id="testPhoneInput" placeholder="050-0000000">
+</div>
+<button type="button" class="btn" id="runRandomDriveTestBtn" onclick="runRandomDriveTest()">הפק מספר רנדומלי ושלח לדרייב</button>
+<div id="testDriveStatus" class="test-drive-status"></div>
+</div>
+
+<hr style="margin:25px 0;border:0;border-top:1px solid var(--border);">
+
 <h3>עריכת מדור "קצת עליי"</h3>
 <div class="form-group">
 <label for="adminAboutText">תיאור הקליניקה והניסיון:</label>
@@ -401,6 +417,75 @@ const clinicSettingsRef = doc(db, "saga_data", "settings");
 const servicesColRef = collection(db, "saga_services");
 const bookingsColRef = collection(db, "saga_bookings");
 const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8yoyCmdl3TiDHfT8QFgfFqdBu113xmtibdEHnSd363W4wfKvyTbBapR7BFkoDkDOn/exec";
+
+function generateRandomIsraeliPhone() {
+  const prefixes = ["050", "052", "053", "054", "058"];
+  const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+  const suffix = Math.floor(1000000 + Math.random() * 9000000);
+  return `${prefix}-${suffix}`;
+}
+
+async function runRandomDriveTest() {
+  const inputEl = document.getElementById("testPhoneInput");
+  const statusEl = document.getElementById("testDriveStatus");
+  const btnEl = document.getElementById("runRandomDriveTestBtn");
+
+  const randomPhone = generateRandomIsraeliPhone();
+  if (inputEl) inputEl.value = randomPhone;
+
+  const randomCode = Math.floor(100 + Math.random() * 900);
+  const today = new Date().toISOString().slice(0, 10);
+  const chosenService = (sagaServices && sagaServices.length > 0) ? sagaServices[0].name : "טיפול פנים";
+
+  const payload = {
+    name: `בדיקת ניסיון ${randomCode}`,
+    phone: randomPhone,
+    treatment: chosenService,
+    date: today,
+    time: "15:00",
+    saveToDrive: true,
+    isReturningClient: false,
+    intakeForm: {
+      ageGroup: "בין 20-29",
+      anamnesis: {
+        q1_b: { question: "ב. האם סובלת מגירוי בעור?", answer: "כן" }
+      },
+      medicalHistory: {
+        q2_g: { question: "ג. האם טופלת בעבר, ומהי הסטטוס הטיפולי?", answer: "כן", details: "בדיקת ניסיון מפאנל הניהול" },
+        q2_ch: { question: "ח. באלו תכשירי טיפוח הנך משתמשת על בסיס יומיומי?", answer: "סבון, סרום, קרם הגנה" }
+      },
+      lifestyle: {
+        smoking: "לא",
+        smokingYears: "",
+        cigarettesPerDay: "",
+        sunExposureLevel: "חשיפה בינונית (יציאות רגילות / פעילות בחוץ לסירוגין)",
+        sunExposureNotes: "בדיקת שליחה לדרייב עם טלפון רנדומלי"
+      }
+    }
+  };
+
+  if (btnEl) btnEl.disabled = true;
+  if (statusEl) statusEl.textContent = `שולח בדיקה לדרייב עבור מספר ${randomPhone}...`;
+
+  try {
+    await fetch(DRIVE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `נשלחה בדיקה עבור מספר ${randomPhone} — בדוק בתיקיית הלקוחות בדרייב ובמייל.`;
+    }
+  } catch (err) {
+    if (statusEl) {
+      statusEl.textContent = `שגיאה בשליחה (${randomPhone}): ${err.message}`;
+    }
+  } finally {
+    if (btnEl) btnEl.disabled = false;
+  }
+}
 
 const anamnesisItems = [
   { id:"q1_a", label:"א. האם סובלת מהחלמה איטית של פצעים וצלקות בעור?" },
@@ -1080,6 +1165,10 @@ function renderScheduleConfigInputs() {
 
 function initAdminPanel() {
   document.getElementById('adminAboutText').value = sagaAbout;
+  const testPhoneEl = document.getElementById('testPhoneInput');
+  if (testPhoneEl && !testPhoneEl.value) {
+    testPhoneEl.value = generateRandomIsraeliPhone();
+  }
   renderScheduleConfigInputs();
   renderAdminBlockedCalendar();
   renderAdminTables();
@@ -1182,7 +1271,7 @@ function renderAdminTables() {
   });
 }
 
-Object.assign(window, { switchTopTab, onServiceChange, changeMonth, submitBooking, searchClientBookings, cancelClientBooking, openServicePage, closeServicePage, bookFromServicePage, loginAdmin, saveAbout, saveScheduleConfig, changeAdminMonth, addService, deleteService, deleteBooking, toggleQuestionDetail, toggleSmokingDetails, toggleSunDetails });
+Object.assign(window, { switchTopTab, onServiceChange, changeMonth, submitBooking, searchClientBookings, cancelClientBooking, openServicePage, closeServicePage, bookFromServicePage, loginAdmin, saveAbout, saveScheduleConfig, changeAdminMonth, addService, deleteService, deleteBooking, toggleQuestionDetail, toggleSmokingDetails, toggleSunDetails, runRandomDriveTest });
 
 startRealtimeListeners();
 </script>
