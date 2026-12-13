@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SAGA — יומן ניהול למנהלת</title>
+<meta name="apple-mobile-web-app-title" content="SAGA ניהול">
+<link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
+<script>
+(function(){
+  var c=document.createElement('canvas');c.width=180;c.height=180;
+  var x=c.getContext('2d');
+  x.fillStyle='#fbf9f5';x.fillRect(0,0,180,180);
+  x.strokeStyle='#c5a059';x.lineWidth=3;x.strokeRect(16,16,148,148);
+  x.fillStyle='#c5a059';x.font='bold 38px Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillText('SAGA',90,80);
+  x.fillStyle='#8b6d37';x.font='bold 12px sans-serif';x.fillText('ADMIN CALENDAR',90,118);
+  document.getElementById('appleTouchIcon').href=c.toDataURL('image/png');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#b8975a;
+  --primary-dark:#8f7236;
+  --bg-page:#fffdf9;
+  --bg-card:#ffffff;
+  --bg-soft:#f8f4ec;
+  --ink:#26231f;
+  --ink-muted:#6b655b;
+  --border:#ebe4d6;
+  --accent-pill:#f3ece0;
+  --success:#2f6f4e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Assistant',-apple-system,'Segoe UI',Tahoma,sans-serif;
+  margin:0;
+  padding:0 0 60px;
+  background:var(--bg-page);
+  color:var(--ink);
+  line-height:1.65;
+  direction:rtl;
+  text-align:right;
+}
+h1,h2,h3,.brand-name{font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:500}
+h2{font-size:1.7em;margin:0 0 1rem}
+h2::after{content:"";display:block;width:36px;height:1px;background:var(--primary);margin-top:.55rem}
+
+.top-header{
+  background:rgba(255,253,249,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:800;
+}
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:16px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand-box{display:flex;flex-direction:column}
+.brand-name{font-size:1.5em;letter-spacing:.28em;color:var(--ink);line-height:1.1}
+.brand-sub{font-size:12px;color:var(--ink-muted);margin-top:2px}
+.live-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border:1px solid var(--border);
+  background:var(--bg-soft);
+  font-size:13px;
+  font-weight:600;
+  color:var(--primary-dark);
+}
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#2f855a;
+}
+
+.container{max-width:1100px;margin:28px auto;padding:0 16px}
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:28px;
+  margin-bottom:24px;
+}
+
+.btn{
+  background:var(--ink);
+  color:#fff;
+  border:none;
+  padding:10px 20px;
+  min-height:42px;
+  border-radius:2px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:14.5px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:background-color .2s;
+}
+.btn:hover{background:var(--primary-dark)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--primary);
+  color:var(--primary-dark);
+}
+.btn-outline:hover{background:var(--primary-dark);color:#fff}
+
+.login-wrapper{
+  max-width:380px;
+  margin:60px auto;
+  text-align:center;
+}
+.login-row{display:flex;gap:10px;margin-top:14px}
+input,textarea{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:2px;
+  font-size:15px;
+  font-family:inherit;
+  background:#fff;
+  color:var(--ink);
+}
+input:focus,textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(184,151,90,.15);
+}
+
+.calendar-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.calendar-title{margin:0;font-size:1.45em;color:var(--ink)}
+.calendar-nav{display:flex;gap:8px}
+
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:8px;
+}
+.day-header{
+  text-align:center;
+  font-weight:700;
+  font-size:14px;
+  color:var(--ink-muted);
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+}
+.day-box{
+  min-height:105px;
+  border:1px solid var(--border);
+  background:#fff;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  transition:border-color .15s,background-color .15s;
+}
+.day-box:hover{
+  border-color:var(--primary);
+  background:var(--bg-soft);
+}
+.day-box.empty{
+  background:transparent;
+  border-color:transparent;
+  cursor:default;
+}
+.day-box.today{
+  border-color:var(--primary);
+  box-shadow:inset 0 0 0 1px var(--primary);
+}
+.day-box.has-bookings{
+  background:#fcf9f2;
+  border-color:#d8c49b;
+}
+.day-box.selected{
+  border:2px solid var(--ink);
+  background:var(--bg-soft);
+}
+.day-num{
+  font-weight:700;
+  font-size:15px;
+  color:var(--ink);
+}
+.booking-badge{
+  margin-top:6px;
+  padding:5px 7px;
+  border-radius:2px;
+  background:var(--accent-pill);
+  border-right:3px solid var(--primary-dark);
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.35;
+  word-break:break-word;
+}
+.booking-badge.multi{
+  background:var(--ink);
+  color:#fff;
+  border-right-color:var(--primary);
+}
+
+.day-details-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.appointment-card{
+  border:1px solid var(--border);
+  background:var(--bg-soft);
+  padding:20px;
+  margin-bottom:18px;
+  border-radius:2px;
+}
+.appointment-meta{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;
+  margin-bottom:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.meta-item small{
+  display:block;
+  color:var(--ink-muted);
+  font-size:12.5px;
+}
+.meta-item strong{
+  font-size:15.5px;
+  color:var(--ink);
+}
+.summary-section label{
+  display:block;
+  font-weight:700;
+  font-size:14.5px;
+  margin-bottom:6px;
+}
+.summary-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+.save-status{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--success);
+}
+
+@media(max-width:720px){
+  .calendar-grid{gap:4px}
+  .day-box{min-height:84px;padding:5px}
+  .booking-badge{font-size:11px;padding:4px}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <div class="brand-box">
+      <span class="brand-name">SAGA</span>
+      <span class="brand-sub">יומן ניהול ותיעוד טיפולים — למנהלת</span>
+    </div>
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span id="syncStatusText">מסונכרן בזמן אמת</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- מסך כניסה למנהלת -->
+  <div id="loginCard" class="card login-wrapper">
+    <h2 style="margin-bottom:8px;">כניסת מנהלת SAGA</h2>
+    <p style="margin:0;color:var(--ink-muted);font-size:14.5px;">הזיני קוד גישה לצפייה ביומן התורים וכתיבת סיכומי טיפול</p>
+    <div class="login-row">
+      <input type="password" id="managerPassInput" placeholder="קוד ניהול" onkeydown="if(event.key==='Enter') loginManager()">
+      <button type="button" class="btn" onclick="loginManager()">כניסה</button>
+    </div>
+  </div>
+
+  <!-- מסך היומן הראשי למנהלת -->
+  <div id="managerDashboard" style="display:none;">
+    <div class="card">
+      <div class="calendar-toolbar">
+        <h2 class="calendar-title" id="monthYearLabel"></h2>
+        <div class="calendar-nav">
+          <button type="button" class="btn btn-outline" onclick="changeCalendarMonth(-1)">&#10095; חודש קודם</button>
+          <button type="button" class="btn btn-outline" onclick="goToToday()">היום</button>
+          <button type="button" class="btn btn-outline" onclick="changeCalendarMonth(1)">חודש הבא &#10094;</button>
+        </div>
+      </div>
+      <div class="calendar-grid" id="managerCalendarGrid"></div>
+    </div>
+
+    <!-- פירוט התורים של היום שנבחר + סיכום טיפול לדרייב ולדוקס -->
+    <div class="card" id="dayDetailsCard">
+      <div class="day-details-header">
+        <h2 style="margin:0;" id="selectedDateHeading">בחרי יום בלוח השנה</h2>
+        <span id="selectedDateCount" style="color:var(--primary-dark);font-weight:700;"></span>
+      </div>
+      <div id="dayAppointmentsList">
+        <p style="color:var(--ink-muted);margin:0;">לחצי על תאריך בלוח השנה כדי לראות את פרטי התורים ולכתוב סיכום טיפול.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, doc, updateDoc, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD72mThRTk5oZuc2nfmbmt6qMibP1M1j9E",
+  authDomain: "saga-clinic.firebaseapp.com",
+  projectId: "saga-clinic",
+  storageBucket: "saga-clinic.firebasestorage.app",
+  messagingSenderId: "763347024455",
+  appId: "1:763347024455:web:70f7ff578f5c3443eecf62"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const bookingsColRef = collection(db, "saga_bookings");
+
+// יש לעדכן לכתובת הפריסה החדשה של Apps Script לאחר עדכון קוד.gs
+const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8yoyCmdl3TiDHfT8QFgfFqdBu113xmtibdEHnSd363W4wfKvyTbBapR7BFkoDkDOn/exec";
+
+const monthNamesHeb = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const dayHeadersHeb = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+
+let allBookings = [];
+let viewDate = new Date();
+let selectedDateStr = formatDateISO(new Date());
+let isAuthenticated = false;
+
+function formatDateISO(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function formatDateHebrewDisplay(isoStr) {
+  if (!isoStr) return "";
+  const [y, m, d] = isoStr.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+function escapeHtml(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function loginManager() {
+  const pass = document.getElementById("managerPassInput").value.trim();
+  if (pass === "1234") {
+    isAuthenticated = true;
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("managerDashboard").style.display = "block";
+    renderCalendar();
+    renderSelectedDayDetails();
+  } else {
+    alert("קוד ניהול שגוי");
+  }
+}
+
+function listenToBookings() {
+  const q = query(bookingsColRef, orderBy("createdAt", "desc"));
+  onSnapshot(q, (snapshot) => {
+    allBookings = snapshot.docs.map(docSnap => ({
+      id: docSnap.id,
+      ...docSnap.data()
+    }));
+    document.getElementById("syncStatusText").textContent = `מסונכרן (${allBookings.length} תורים במערכת)`;
+    if (isAuthenticated) {
+      renderCalendar();
+      renderSelectedDayDetails();
+    }
+  }, (err) => {
+    console.error("Firestore sync error:", err);
+    document.getElementById("syncStatusText").textContent = "שגיאת סנכרון";
+  });
+}
+
+function changeCalendarMonth(delta) {
+  viewDate.setMonth(viewDate.getMonth() + delta);
+  renderCalendar();
+}
+
+function goToToday() {
+  viewDate = new Date();
+  selectedDateStr = formatDateISO(viewDate);
+  renderCalendar();
+  renderSelectedDayDetails();
+}
+
+function selectCalendarDay(dateStr) {
+  selectedDateStr = dateStr;
+  renderCalendar();
+  renderSelectedDayDetails();
+  document.getElementById("dayDetailsCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderCalendar() {
+  const grid = document.getElementById("managerCalendarGrid");
+  const label = document.getElementById("monthYearLabel");
+  if (!grid || !label) return;
+
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  label.textContent = `${monthNamesHeb[month]} ${year}`;
+
+  grid.innerHTML = dayHeadersHeb.map(d => `<div class="day-header">${d}</div>`).join("");
+
+  const firstDayOfWeek = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayISO = formatDateISO(new Date());
+
+  for (let i = 0; i < firstDayOfWeek; i++) {
+    grid.innerHTML += `<div class="day-box empty"></div>`;
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    const dayBookings = allBookings
+      .filter(b => b.date === dateStr)
+      .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+
+    const classes = ["day-box"];
+    if (dateStr === todayISO) classes.push("today");
+    if (dayBookings.length > 0) classes.push("has-bookings");
+    if (dateStr === selectedDateStr) classes.push("selected");
+
+    let badgeHtml = "";
+    if (dayBookings.length === 1) {
+      const b = dayBookings[0];
+      badgeHtml = `<div class="booking-badge">${escapeHtml(b.name || "לקוחה")} • ${escapeHtml(b.time || "")}</div>`;
+    } else if (dayBookings.length > 1) {
+      badgeHtml = `<div class="booking-badge multi">הוזמנו ${dayBookings.length} תורים ליום זה</div>`;
+    }
+
+    const boxEl = document.createElement("div");
+    boxEl.className = classes.join(" ");
+    boxEl.innerHTML = `<div class="day-num">${day}</div>${badgeHtml}`;
+    boxEl.onclick = () => selectCalendarDay(dateStr);
+    grid.appendChild(boxEl);
+  }
+}
+
+function renderSelectedDayDetails() {
+  const headingEl = document.getElementById("selectedDateHeading");
+  const countEl = document.getElementById("selectedDateCount");
+  const listEl = document.getElementById("dayAppointmentsList");
+
+  if (!selectedDateStr) return;
+
+  headingEl.textContent = `תורים לתאריך ${formatDateHebrewDisplay(selectedDateStr)}`;
+
+  const dayBookings = allBookings
+    .filter(b => b.date === selectedDateStr)
+    .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+
+  if (dayBookings.length === 0) {
+    countEl.textContent = "אין תורים";
+    listEl.innerHTML = `<p style="color:var(--ink-muted);margin:0;">לא הוזמנו תורים לתאריך זה.</p>`;
+    return;
+  }
+
+  countEl.textContent = dayBookings.length === 1
+    ? "תור 1 ביום זה"
+    : `הוזמנו ${dayBookings.length} תורים ליום זה`;
+
+  listEl.innerHTML = dayBookings.map(b => {
+    const cleanWaPhone = String(b.phone || "").replace(/\D/g, "").replace(/^0/, "972");
+    const savedSummary = b.treatmentSummary || "";
+    return `
+      <div class="appointment-card" id="appt-${b.id}">
+        <div class="appointment-meta">
+          <div class="meta-item">
+            <small>שם הלקוחה</small>
+            <strong>${escapeHtml(b.name || "—")}</strong>
+          </div>
+          <div class="meta-item">
+            <small>שעה</small>
+            <strong>${escapeHtml(b.time || "—")}</strong>
+          </div>
+          <div class="meta-item">
+            <small>טיפול</small>
+            <strong>${escapeHtml(b.serviceName || "—")}</strong>
+          </div>
+          <div class="meta-item">
+            <small>טלפון</small>
+            <strong>
+              ${escapeHtml(b.phone || "—")}
+              ${cleanWaPhone ? ` · <a href="https://wa.me/${cleanWaPhone}" target="_blank" rel="noopener" style="color:var(--primary-dark);font-size:13px;">וואטסאפ</a>` : ""}
+            </strong>
+          </div>
+        </div>
+
+        <div class="summary-section">
+          <label for="summary-input-${b.id}">סיכום הטיפול (יישלח לקובץ הטיפול בדרייב ובדוקס בתחתית המסמך):</label>
+          <textarea id="summary-input-${b.id}" rows="4" placeholder="כתבי כאן את סיכום הטיפול, חומרים שהשתמשת בהם והמלצות להמשך...">${escapeHtml(savedSummary)}</textarea>
+          <div class="summary-actions">
+            <button type="button" class="btn" id="save-btn-${b.id}" onclick="saveTreatmentSummary('${b.id}')">
+              שמירת סיכום ושליחה לדרייב ולדוקס
+            </button>
+            <span class="save-status" id="save-status-${b.id}">
+              ${savedSummary ? "סיכום שמור במערכת" : ""}
+            </span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function saveTreatmentSummary(bookingId) {
+  const booking = allBookings.find(b => b.id === bookingId);
+  if (!booking) return;
+
+  const textarea = document.getElementById(`summary-input-${bookingId}`);
+  const btn = document.getElementById(`save-btn-${bookingId}`);
+  const statusEl = document.getElementById(`save-status-${bookingId}`);
+  const summaryText = (textarea ? textarea.value : "").trim();
+
+  if (!summaryText) {
+    alert("נא לכתוב סיכום טיפול לפני השליחה.");
+    if (textarea) textarea.focus();
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = "שומר ושולח לקובץ הטיפול בדרייב...";
+
+  try {
+    // 1. שמירה ב-Firestore כדי שיישמר גם באפליקציה
+    await updateDoc(doc(db, "saga_bookings", bookingId), {
+      treatmentSummary: summaryText,
+      summaryUpdatedAt: Date.now()
+    });
+
+    // 2. שליחה ל-Apps Script להוספה בתחתית מסמך הטיפול בדרייב ובדוקס
+    await fetch(DRIVE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "appendSummary",
+        name: booking.name || "",
+        phone: booking.phone || "",
+        treatment: booking.serviceName || "טיפול",
+        date: booking.date || "",
+        time: booking.time || "",
+        summary: summaryText
+      })
+    });
+
+    if (statusEl) {
+      statusEl.textContent = "הסיכום נשמר ונשלח לתחתית מסמך הטיפול בדרייב ובדוקס!";
+    }
+  } catch (err) {
+    console.error("Error saving summary:", err);
+    if (statusEl) {
+      statusEl.textContent = "שגיאה בשמירה: " + err.message;
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+Object.assign(window, {
+  loginManager,
+  changeCalendarMonth,
+  goToToday,
+  saveTreatmentSummary
+});
+
+listenToBookings();
+</script>
+</body>
+</html>
