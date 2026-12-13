@@ -293,13 +293,12 @@ input:focus,textarea:focus{
     </div>
     <div class="live-badge">
       <span class="live-dot"></span>
-      <span id="syncStatusText">מסונכרן בזמן אמת</span>
+      <span id="syncStatusText">מתחבר למסד הנתונים...</span>
     </div>
   </div>
 </header>
 
 <div class="container">
-  <!-- מסך כניסה למנהלת -->
   <div id="loginCard" class="card login-wrapper">
     <h2 style="margin-bottom:8px;">כניסת מנהלת SAGA</h2>
     <p style="margin:0;color:var(--ink-muted);font-size:14.5px;">הזיני קוד גישה לצפייה ביומן התורים וכתיבת סיכומי טיפול</p>
@@ -309,7 +308,6 @@ input:focus,textarea:focus{
     </div>
   </div>
 
-  <!-- מסך היומן הראשי למנהלת -->
   <div id="managerDashboard" style="display:none;">
     <div class="card">
       <div class="calendar-toolbar">
@@ -323,7 +321,6 @@ input:focus,textarea:focus{
       <div class="calendar-grid" id="managerCalendarGrid"></div>
     </div>
 
-    <!-- פירוט התורים של היום שנבחר + סיכום טיפול לדרייב ולדוקס -->
     <div class="card" id="dayDetailsCard">
       <div class="day-details-header">
         <h2 style="margin:0;" id="selectedDateHeading">בחרי יום בלוח השנה</h2>
@@ -338,7 +335,7 @@ input:focus,textarea:focus{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getFirestore, doc, updateDoc, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getFirestore, doc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD72mThRTk5oZuc2nfmbmt6qMibP1M1j9E",
@@ -353,7 +350,6 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const bookingsColRef = collection(db, "saga_bookings");
 
-// יש לעדכן לכתובת הפריסה החדשה של Apps Script לאחר עדכון קוד.gs
 const DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8yoyCmdl3TiDHfT8QFgfFqdBu113xmtibdEHnSd363W4wfKvyTbBapR7BFkoDkDOn/exec";
 
 const monthNamesHeb = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
@@ -371,10 +367,23 @@ function formatDateISO(d) {
   return `${y}-${m}-${day}`;
 }
 
+function normalizeBookingDate(rawDate) {
+  if (!rawDate) return "";
+  const str = String(rawDate).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  const slashMatch = str.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+  if (slashMatch) {
+    const [, d, m, y] = slashMatch;
+    return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+  }
+  return str;
+}
+
 function formatDateHebrewDisplay(isoStr) {
   if (!isoStr) return "";
-  const [y, m, d] = isoStr.split("-");
-  return `${d}/${m}/${y}`;
+  const parts = isoStr.split("-");
+  if (parts.length !== 3) return isoStr;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
 function escapeHtml(text) {
@@ -399,20 +408,24 @@ function loginManager() {
 }
 
 function listenToBookings() {
-  const q = query(bookingsColRef, orderBy("createdAt", "desc"));
-  onSnapshot(q, (snapshot) => {
-    allBookings = snapshot.docs.map(docSnap => ({
-      id: docSnap.id,
-      ...docSnap.data()
-    }));
-    document.getElementById("syncStatusText").textContent = `מסונכרן (${allBookings.length} תורים במערכת)`;
+  onSnapshot(bookingsColRef, (snapshot) => {
+    allBookings = snapshot.docs.map(docSnap => {
+      const data = docSnap.data() || {};
+      return {
+        id: docSnap.id,
+        ...data,
+        normalizedDate: normalizeBookingDate(data.date)
+      };
+    });
+    allBookings.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    document.getElementById("syncStatusText").textContent = `מסונכרן בזמן אמת (${allBookings.length} תורים)`;
     if (isAuthenticated) {
       renderCalendar();
       renderSelectedDayDetails();
     }
   }, (err) => {
     console.error("Firestore sync error:", err);
-    document.getElementById("syncStatusText").textContent = "שגיאת סנכרון";
+    document.getElementById("syncStatusText").textContent = "שגיאת סנכרון: " + (err.code || err.message);
   });
 }
 
@@ -457,7 +470,7 @@ function renderCalendar() {
   for (let day = 1; day <= daysInMonth; day++) {
     const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     const dayBookings = allBookings
-      .filter(b => b.date === dateStr)
+      .filter(b => b.normalizedDate === dateStr)
       .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
 
     const classes = ["day-box"];
@@ -468,7 +481,8 @@ function renderCalendar() {
     let badgeHtml = "";
     if (dayBookings.length === 1) {
       const b = dayBookings[0];
-      badgeHtml = `<div class="booking-badge">${escapeHtml(b.name || "לקוחה")} • ${escapeHtml(b.time || "")}</div>`;
+      const timeStr = b.time ? ` • ${escapeHtml(b.time)}` : "";
+      badgeHtml = `<div class="booking-badge">${escapeHtml(b.name || "לקוחה")}${timeStr}</div>`;
     } else if (dayBookings.length > 1) {
       badgeHtml = `<div class="booking-badge multi">הוזמנו ${dayBookings.length} תורים ליום זה</div>`;
     }
@@ -491,7 +505,7 @@ function renderSelectedDayDetails() {
   headingEl.textContent = `תורים לתאריך ${formatDateHebrewDisplay(selectedDateStr)}`;
 
   const dayBookings = allBookings
-    .filter(b => b.date === selectedDateStr)
+    .filter(b => b.normalizedDate === selectedDateStr)
     .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
 
   if (dayBookings.length === 0) {
@@ -507,6 +521,7 @@ function renderSelectedDayDetails() {
   listEl.innerHTML = dayBookings.map(b => {
     const cleanWaPhone = String(b.phone || "").replace(/\D/g, "").replace(/^0/, "972");
     const savedSummary = b.treatmentSummary || "";
+    const treatmentLabel = b.serviceName || b.treatment || "—";
     return `
       <div class="appointment-card" id="appt-${b.id}">
         <div class="appointment-meta">
@@ -516,11 +531,11 @@ function renderSelectedDayDetails() {
           </div>
           <div class="meta-item">
             <small>שעה</small>
-            <strong>${escapeHtml(b.time || "—")}</strong>
+            <strong>${escapeHtml(b.time || "לא צוינה שעה")}</strong>
           </div>
           <div class="meta-item">
             <small>טיפול</small>
-            <strong>${escapeHtml(b.serviceName || "—")}</strong>
+            <strong>${escapeHtml(treatmentLabel)}</strong>
           </div>
           <div class="meta-item">
             <small>טלפון</small>
@@ -567,13 +582,11 @@ async function saveTreatmentSummary(bookingId) {
   if (statusEl) statusEl.textContent = "שומר ושולח לקובץ הטיפול בדרייב...";
 
   try {
-    // 1. שמירה ב-Firestore כדי שיישמר גם באפליקציה
     await updateDoc(doc(db, "saga_bookings", bookingId), {
       treatmentSummary: summaryText,
       summaryUpdatedAt: Date.now()
     });
 
-    // 2. שליחה ל-Apps Script להוספה בתחתית מסמך הטיפול בדרייב ובדוקס
     await fetch(DRIVE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
@@ -582,8 +595,8 @@ async function saveTreatmentSummary(bookingId) {
         action: "appendSummary",
         name: booking.name || "",
         phone: booking.phone || "",
-        treatment: booking.serviceName || "טיפול",
-        date: booking.date || "",
+        treatment: booking.serviceName || booking.treatment || "טיפול",
+        date: booking.normalizedDate || booking.date || "",
         time: booking.time || "",
         summary: summaryText
       })
