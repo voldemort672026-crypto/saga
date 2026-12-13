@@ -367,9 +367,15 @@ function formatDateISO(d) {
   return `${y}-${m}-${day}`;
 }
 
+function cleanVal(val) {
+  if (val === null || val === undefined) return "";
+  const str = String(val).trim();
+  return (str === "null" || str === "undefined") ? "" : str;
+}
+
 function normalizeBookingDate(rawDate) {
-  if (!rawDate) return "";
-  const str = String(rawDate).trim();
+  const str = cleanVal(rawDate);
+  if (!str) return "";
   if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
   const slashMatch = str.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
   if (slashMatch) {
@@ -387,7 +393,7 @@ function formatDateHebrewDisplay(isoStr) {
 }
 
 function escapeHtml(text) {
-  return String(text || "")
+  return cleanVal(text)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -409,14 +415,21 @@ function loginManager() {
 
 function listenToBookings() {
   onSnapshot(bookingsColRef, (snapshot) => {
-    allBookings = snapshot.docs.map(docSnap => {
-      const data = docSnap.data() || {};
-      return {
-        id: docSnap.id,
-        ...data,
-        normalizedDate: normalizeBookingDate(data.date)
-      };
-    });
+    allBookings = snapshot.docs
+      .map(docSnap => {
+        const data = docSnap.data() || {};
+        return {
+          id: docSnap.id,
+          ...data,
+          cleanName: cleanVal(data.name) || "לקוחה",
+          cleanPhone: cleanVal(data.phone),
+          cleanTime: cleanVal(data.time),
+          cleanService: cleanVal(data.serviceName) || cleanVal(data.treatment) || "טיפול",
+          normalizedDate: normalizeBookingDate(data.date)
+        };
+      })
+      .filter(b => b.normalizedDate !== "");
+
     allBookings.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     document.getElementById("syncStatusText").textContent = `מסונכרן בזמן אמת (${allBookings.length} תורים)`;
     if (isAuthenticated) {
@@ -471,7 +484,7 @@ function renderCalendar() {
     const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     const dayBookings = allBookings
       .filter(b => b.normalizedDate === dateStr)
-      .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+      .sort((a, b) => a.cleanTime.localeCompare(b.cleanTime));
 
     const classes = ["day-box"];
     if (dateStr === todayISO) classes.push("today");
@@ -481,8 +494,8 @@ function renderCalendar() {
     let badgeHtml = "";
     if (dayBookings.length === 1) {
       const b = dayBookings[0];
-      const timeStr = b.time ? ` • ${escapeHtml(b.time)}` : "";
-      badgeHtml = `<div class="booking-badge">${escapeHtml(b.name || "לקוחה")}${timeStr}</div>`;
+      const timeStr = b.cleanTime ? ` • ${escapeHtml(b.cleanTime)}` : "";
+      badgeHtml = `<div class="booking-badge">${escapeHtml(b.cleanName)}${timeStr}</div>`;
     } else if (dayBookings.length > 1) {
       badgeHtml = `<div class="booking-badge multi">הוזמנו ${dayBookings.length} תורים ליום זה</div>`;
     }
@@ -506,7 +519,7 @@ function renderSelectedDayDetails() {
 
   const dayBookings = allBookings
     .filter(b => b.normalizedDate === selectedDateStr)
-    .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+    .sort((a, b) => a.cleanTime.localeCompare(b.cleanTime));
 
   if (dayBookings.length === 0) {
     countEl.textContent = "אין תורים";
@@ -519,28 +532,27 @@ function renderSelectedDayDetails() {
     : `הוזמנו ${dayBookings.length} תורים ליום זה`;
 
   listEl.innerHTML = dayBookings.map(b => {
-    const cleanWaPhone = String(b.phone || "").replace(/\D/g, "").replace(/^0/, "972");
-    const savedSummary = b.treatmentSummary || "";
-    const treatmentLabel = b.serviceName || b.treatment || "—";
+    const cleanWaPhone = b.cleanPhone.replace(/\D/g, "").replace(/^0/, "972");
+    const savedSummary = cleanVal(b.treatmentSummary);
     return `
       <div class="appointment-card" id="appt-${b.id}">
         <div class="appointment-meta">
           <div class="meta-item">
             <small>שם הלקוחה</small>
-            <strong>${escapeHtml(b.name || "—")}</strong>
+            <strong>${escapeHtml(b.cleanName)}</strong>
           </div>
           <div class="meta-item">
             <small>שעה</small>
-            <strong>${escapeHtml(b.time || "לא צוינה שעה")}</strong>
+            <strong>${escapeHtml(b.cleanTime || "—")}</strong>
           </div>
           <div class="meta-item">
             <small>טיפול</small>
-            <strong>${escapeHtml(treatmentLabel)}</strong>
+            <strong>${escapeHtml(b.cleanService)}</strong>
           </div>
           <div class="meta-item">
             <small>טלפון</small>
             <strong>
-              ${escapeHtml(b.phone || "—")}
+              ${escapeHtml(b.cleanPhone || "—")}
               ${cleanWaPhone ? ` · <a href="https://wa.me/${cleanWaPhone}" target="_blank" rel="noopener" style="color:var(--primary-dark);font-size:13px;">וואטסאפ</a>` : ""}
             </strong>
           </div>
@@ -587,19 +599,19 @@ async function saveTreatmentSummary(bookingId) {
       summaryUpdatedAt: Date.now()
     });
 
-    await fetch(DRIVE_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "appendSummary",
-        name: booking.name || "",
-        phone: booking.phone || "",
-        treatment: booking.serviceName || booking.treatment || "טיפול",
-        date: booking.normalizedDate || booking.date || "",
-        time: booking.time || "",
-        summary: summaryText
-      })
+    const params = new URLSearchParams({
+      action: "appendSummary",
+      name: booking.cleanName,
+      phone: booking.cleanPhone,
+      treatment: booking.cleanService,
+      date: booking.normalizedDate,
+      time: booking.cleanTime,
+      summary: summaryText
+    });
+
+    await fetch(`${DRIVE_SCRIPT_URL}?${params.toString()}`, {
+      method: "GET",
+      mode: "no-cors"
     });
 
     if (statusEl) {
